@@ -592,21 +592,48 @@ function doTrade(side){
 }
 /* Candles */
 function simCandles(){var p=priceOf(curCoin),out=[],v=p*(1-0.02);for(var i=0;i<40;i++){var o=v;var drift=(Math.random()-0.48)*p*0.008;var c=o+drift;var h=Math.max(o,c)+Math.random()*p*0.003;var l=Math.min(o,c)-Math.random()*p*0.003;out.push({o:o,h:h,l:l,c:c});v=c}return out}
-async function drawCandles(){
- var cv=$('candleChart');if(!cv)return;var ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;
- var days=curTF==='1w'?7:curTF==='1d'?1:1;
- try{
-  var r=await fetch('https://api.coingecko.com/api/v3/coins/'+curCoin+'/market_chart?vs_currency=usd&days='+days);
-  if(!r.ok)throw 0;var d=await r.json();var pr=d.prices||[];
-  candles=[];var bucket=Math.max(1,Math.floor(pr.length/40));
-  for(var i=0;i<pr.length;i+=bucket){var g=pr.slice(i,i+bucket);if(!g.length)continue;candles.push({o:g[0][1],h:Math.max.apply(null,g.map(function(x){return x[1]})),l:Math.min.apply(null,g.map(function(x){return x[1]})),c:g[g.length-1][1]})}
-  if(candles.length<5)throw 0;$('chartSrc').textContent='شموع حقيقية من CoinGecko ('+curTF+')';
- }catch(e){candles=simCandles();$('chartSrc').textContent='شموع تجريبية من السعر الحالي ('+curTF+')'}
+/* Draw immediately with simulated candles, then upgrade to real data in background.
+   Old version awaited the CoinGecko fetch BEFORE drawing anything, so a slow /
+   blocked / rate-limited API left the canvas blank ("الشارت مش بيفتح"). */
+function paintCandles(list){
+ var cv=$('candleChart');if(!cv)return false;var ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return false;
  var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
- var all=[];candles.forEach(function(k){all.push(k.h,k.l)});var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),rg=(mx-mn)||1;
- var bw=W/candles.length;
- candles.forEach(function(k,i){var x=i*bw+bw/2;var y=function(v){return 10+(1-(v-mn)/rg)*(H-30)};var up=k.c>=k.o;ctx.strokeStyle=up?'#0ecb81':'#f6465d';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x,y(k.h));ctx.lineTo(x,y(k.l));ctx.stroke();var top=y(Math.max(k.o,k.c)),bot=y(Math.min(k.o,k.c));ctx.fillRect(x-3,top,6,Math.max(2,bot-top))});
+ if(!list||!list.length)return false;
+ var all=[];list.forEach(function(k){all.push(k.h,k.l)});var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),rg=(mx-mn)||1;
+ var bw=W/list.length;
+ list.forEach(function(k,i){var x=i*bw+bw/2;var y=function(v){return 10+(1-(v-mn)/rg)*(H-30)};var up=k.c>=k.o;ctx.strokeStyle=up?'#0ecb81':'#f6465d';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x,y(k.h));ctx.lineTo(x,y(k.l));ctx.stroke();var top=y(Math.max(k.o,k.c)),bot=y(Math.min(k.o,k.c));ctx.fillRect(x-3,top,6,Math.max(2,bot-top))});
  ctx.fillStyle='#8a94a6';ctx.font='11px sans-serif';ctx.fillText('أعلى $'+fmtP(mx),6,12);ctx.fillText('أدنى $'+fmtP(mn),6,H-6);
+ return true;
+}
+function drawCandles(){
+ var cv=$('candleChart');if(!cv)return;
+ /* 1) Draw simulated candles IMMEDIATELY so the chart is never blank. */
+ candles=simCandles();
+ paintCandles(candles);
+ var srcEl=$('chartSrc');if(srcEl)srcEl.textContent='شموع تجريبية من السعر الحالي ('+curTF+')';
+ /* 2) Fetch real data in background, 3s timeout, redraw only if it succeeds
+       and the user is still on the same coin/timeframe. */
+ var coinAtStart=curCoin,tfAtStart=curTF,days=tfAtStart==='1w'?7:1;
+ var ctrl=null;
+ try{ctrl=new AbortController()}catch(e){ctrl=null}
+ var timer=null;
+ if(ctrl){timer=setTimeout(function(){try{ctrl.abort()}catch(e){}},3000)}
+ var fetchOpts=ctrl?{signal:ctrl.signal}:{};
+ fetch('https://api.coingecko.com/api/v3/coins/'+coinAtStart+'/market_chart?vs_currency=usd&days='+days,fetchOpts).then(function(r){
+  if(!r.ok)throw new Error('http '+r.status);return r.json();
+ }).then(function(d){
+  var pr=(d&&d.prices)||[];if(pr.length<5)throw new Error('too few prices');
+  var real=[];var bucket=Math.max(1,Math.floor(pr.length/40));
+  for(var i=0;i<pr.length;i+=bucket){var g=pr.slice(i,i+bucket);if(!g.length)continue;real.push({o:g[0][1],h:Math.max.apply(null,g.map(function(x){return x[1]})),l:Math.min.apply(null,g.map(function(x){return x[1]})),c:g[g.length-1][1]})}
+  if(real.length<5)throw new Error('too few candles');
+  /* Stale-response guard: user may have switched coin/TF while fetching. */
+  if(curCoin!==coinAtStart||curTF!==tfAtStart)return;
+  candles=real;paintCandles(candles);
+  if(srcEl)srcEl.textContent='شموع حقيقية من CoinGecko ('+tfAtStart+')';
+ }).catch(function(){
+  /* 3) Keep the simulated candles already on screen; just label the fallback. */
+  if(curCoin===coinAtStart&&curTF===tfAtStart&&srcEl)srcEl.textContent='شموع تجريبية من السعر الحالي ('+tfAtStart+') — الأسعار الحية غير متاحة حاليًا';
+ }).finally(function(){if(timer)clearTimeout(timer)});
 }
 function renderOrderBook(){
  var p=priceOf(curCoin),asks='',bids='';
