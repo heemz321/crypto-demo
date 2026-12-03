@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e11">
+<title>كريبتو — تداول تجريبي | باسكود</title>
+<style>
+:root{--bg:#0b0e11;--card:#151a20;--card2:#1d232b;--line:#232a33;--txt:#f0f2f5;--muted:#8a94a6;--accent:#00c8ce;--green:#00c087;--red:#f6465d;--yellow:#f0b90b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:80px}
+a{color:var(--accent);text-decoration:none}
+/* Splash intro */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .logo{font-size:44px;font-weight:900;color:var(--accent)}
+#splash .sub{color:var(--muted);font-size:15px}
+#splash .sig{margin-top:18px;text-align:center;color:var(--txt);font-size:14px;line-height:1.9}
+#splash .sig b{color:var(--accent)}
+#splash .enter{margin-top:10px;background:var(--accent);color:#04222a;border:none;border-radius:999px;padding:12px 34px;font-size:16px;font-weight:800;cursor:pointer}
+header{padding:16px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:20px}
+header h1 span{color:var(--accent)}
+.badge-demo{background:#2a2113;color:var(--yellow);border:1px solid #6b5518;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.banner{background:#131a17;border:1px solid #1f4d3a;color:#7fe3b8;margin:0 16px 12px;padding:10px 12px;border-radius:10px;font-size:13px;text-align:center}
+.search{margin:0 16px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:flex;gap:8px}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-size:15px}
+.tabs{display:none;padding:0 16px}
+.tabs.active{display:block}
+.coins{display:flex;flex-direction:column;gap:8px}
+.coin{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.coin .ic{width:42px;height:42px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:20px}
+.coin .nm{flex:1}
+.coin .nm b{font-size:16px}
+.coin .nm small{display:block;color:var(--muted);font-size:12px}
+.coin .pr{text-align:left}
+.coin .pr b{font-size:15px;display:block}
+.up{color:var(--green)}.down{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:16px;margin-bottom:10px}
+.big{font-size:28px;font-weight:900}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{border:none;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer}
+.btn-buy{background:var(--green);color:#fff;flex:1}
+.btn-sell{background:var(--red);color:#fff;flex:1}
+.btn-accent{background:var(--accent);color:#04222a;width:100%}
+input[type=number]{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font-size:16px;margin:8px 0}
+select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font-size:15px}
+.hist{font-size:13px;color:var(--muted);line-height:1.9}
+nav{position:fixed;bottom:0;right:0;left:0;background:#10141a;border-top:1px solid var(--line);display:flex;z-index:50}
+nav button{flex:1;background:none;border:none;color:var(--muted);padding:10px 4px 12px;font-size:12px;cursor:pointer}
+nav button.on{color:var(--accent);font-weight:800}
+nav button .e{font-size:20px;display:block}
+footer{margin:26px 16px 10px;padding:18px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:2}
+footer b{color:var(--accent)}
+.note{font-size:12px;color:var(--muted);text-align:center;padding:0 16px}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="logo">₿ كريبتو</div>
+  <div class="sub">أسعار لحظية + تداول تجريبي بفلوس وهمية</div>
+  <div class="sig">فكرة وبرمجة<br><b>شركة باسكود — إبراهيم</b><br><a href="[رابط صفحة إبراهيم]">صفحة إبراهيم</a></div>
+  <button class="enter" onclick="document.getElementById('splash').classList.add('hide')">دخول التطبيق</button>
+</div>
+
+<header><h1>كريبتو <span>تجريبي</span></h1><span class="badge-demo">🧪 تداول تجريبي — فلوس وهمية</span></header>
+<div class="banner">⚠️ دي نسخة تجريبية للتعلم والعرض بس — مفيش فلوس حقيقية ولا تداول حقيقي. رصيدك الافتراضي 10,000 USDT.</div>
+
+<!-- Home -->
+<section class="tabs active" id="tab-home">
+  <div class="card"><div class="muted">إجمالي الرصيد الافتراضي</div><div class="big" id="homeBalance">10,000 USDT</div><div class="muted" id="homeNote">محفظة تجريبية — localStorage على جهازك بس</div></div>
+  <div class="card"><h2>🔥 الأكثر تداولاً</h2><div class="coins" id="topCoins"></div></div>
+  <div class="card"><h2>💡 إزاي تستخدم التطبيق؟</h2><p class="muted" style="line-height:2">1) شوف الأسعار في Markets<br>2) جرّب تشتري وتبيع بفلوس وهمية في Trade<br>3) تابع محفظتك في Assets<br>4) Earn معلومات عن الادخار والستيكينج (عرض بس)</p></div>
+</section>
+
+<!-- Markets -->
+<section class="tabs" id="tab-markets">
+  <div class="search">🔍 <input id="q" placeholder="ابحث عن عملة… BTC, ETH…" oninput="renderCoins()"></div>
+  <div class="coins" id="coinList"></div>
+  <p class="note" id="priceSrc">جارِ تحميل الأسعار من CoinGecko…</p>
+</section>
+
+<!-- Trade -->
+<section class="tabs" id="tab-trade">
+  <div class="card"><h2>💱 تداول تجريبي</h2>
+    <label class="muted">اختر العملة</label>
+    <select id="tradeCoin"></select>
+    <div class="row" style="margin-top:10px"><span class="muted">السعر الحالي</span><b id="tradePrice">—</b></div>
+    <label class="muted">الكمية</label>
+    <input type="number" id="tradeQty" value="0.01" min="0" step="any">
+    <div class="row"><span class="muted">التكلفة</span><b id="tradeCost">—</b></div>
+    <div class="row" style="margin-top:12px;gap:10px"><button class="btn btn-buy" onclick="doTrade('buy')">🟢 شراء</button><button class="btn btn-sell" onclick="doTrade('sell')">🔴 بيع</button></div>
+    <p class="muted" style="margin-top:10px" id="tradeMsg"></p>
+  </div>
+  <div class="card"><h2>📜 سجل التداول التجريبي</h2><div class="hist" id="history">لسه مفيش صفقات.</div></div>
+</section>
+
+<!-- Earn -->
+<section class="tabs" id="tab-earn">
+  <div class="card"><h2>💰 Earn — عرض بس</h2><p class="muted" style="line-height:2">منتجات ادخار وستيكينج زي منصات التداول، للعرض والتعلم بس:<br>• ادخار مرن — عائد تقديري<br>• ستيكينج ETH / SOL<br>• Launchpool — مشاريع جديدة<br><br>⚠️ مفيش إيداع حقيقي هنا.</p></div>
+</section>
+
+<!-- Assets -->
+<section class="tabs" id="tab-assets">
+  <div class="card"><div class="muted">الرصيد المتاح (USDT وهمي)</div><div class="big" id="bal">10,000 USDT</div></div>
+  <div class="card"><h2>📦 محفظتي التجريبية</h2><div id="portfolio"></div></div>
+  <div class="card"><button class="btn btn-accent" onclick="resetDemo()">🔄 إعادة تعيين المحفظة التجريبية (10,000 USDT)</button></div>
+</section>
+
+<footer>
+  فكرة وبرمجة: <b>شركة باسكود — إبراهيم</b><br>
+  <a href="[رابط صفحة إبراهيم]">صفحة إبراهيم</a><br>
+  <span>نسخة تجريبية — تداول وهمي، مفيش فلوس حقيقية</span>
+</footer>
+
+<nav>
+  <button class="on" onclick="showTab('home',this)"><span class="e">🏠</span>الرئيسية</button>
+  <button onclick="showTab('markets',this)"><span class="e">📈</span>Markets</button>
+  <button onclick="showTab('trade',this)"><span class="e">💱</span>Trade</button>
+  <button onclick="showTab('earn',this)"><span class="e">💰</span>Earn</button>
+  <button onclick="showTab('assets',this)"><span class="e">👛</span>Assets</button>
+</nav>
+
+<script>
+const COINS=[
+ {id:'bitcoin',sym:'BTC',name:'Bitcoin',icon:'₿'},
+ {id:'ethereum',sym:'ETH',name:'Ethereum',icon:'Ξ'},
+ {id:'tether',sym:'USDT',name:'Tether',icon:'₮'},
+ {id:'binancecoin',sym:'BNB',name:'BNB',icon:'B'},
+ {id:'solana',sym:'SOL',name:'Solana',icon:'◎'},
+ {id:'ripple',sym:'XRP',name:'XRP',icon:'✕'},
+ {id:'dogecoin',sym:'DOGE',name:'Dogecoin',icon:'Ð'},
+ {id:'cardano',sym:'ADA',name:'Cardano',icon:'₳'},
+ {id:'tron',sym:'TRX',name:'TRON',icon:'T'},
+ {id:'chainlink',sym:'LINK',name:'Chainlink',icon:'⬡'}
+];
+const FALLBACK={bitcoin:{usd:97400,usd_24h_change:1.8},ethereum:{usd:3350,usd_24h_change:2.4},tether:{usd:1,usd_24h_change:0},binancecoin:{usd:690,usd_24h_change:0.9},solana:{usd:215,usd_24h_change:3.1},ripple:{usd:2.4,usd_24h_change:-1.2},dogecoin:{usd:0.32,usd_24h_change:4.5},cardano:{usd:0.95,usd_24h_change:-0.8},tron:{usd:0.27,usd_24h_change:0.5},chainlink:{usd:22.5,usd_24h_change:1.1}};
+let prices={}; let demoMode=false;
+function loadState(){try{return JSON.parse(localStorage.getItem('cryptoDemo'))||{balance:10000,holdings:{},history:[]}}catch(e){return{balance:10000,holdings:{},history:[]}}}
+function saveState(s){localStorage.setItem('cryptoDemo',JSON.stringify(s))}
+let state=loadState();
+if(!localStorage.getItem('cryptoDemo')) saveState(state);
+function fmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
+function priceOf(id){return prices[id]?prices[id].usd:(FALLBACK[id]?FALLBACK[id].usd:0)}
+function changeOf(id){return prices[id]?prices[id].usd_24h_change:(FALLBACK[id]?FALLBACK[id].usd_24h_change:0)}
+async function loadPrices(){
+ try{
+  const ids=COINS.map(c=>c.id).join(',');
+  const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=usd&include_24hr_change=true');
+  if(!r.ok) throw new Error('http '+r.status);
+  prices=await r.json(); demoMode=false;
+  document.getElementById('priceSrc').textContent='الأسعار لحظية من CoinGecko • آخر تحديث: '+new Date().toLocaleTimeString('ar-EG');
+ }catch(e){ prices={}; demoMode=true;
+  document.getElementById('priceSrc').textContent='⚠️ مفيش إنترنت / API مش متاح — أسعار تجريبية للعرض بس.'; }
+ renderCoins(); renderTrade(); renderAssets();
+}
+function renderCoins(){
+ const q=(document.getElementById('q').value||'').toLowerCase();
+ const list=COINS.filter(c=>!q||c.sym.toLowerCase().includes(q)||c.name.toLowerCase().includes(q));
+ const html=list.map(c=>{const p=priceOf(c.id),ch=changeOf(c.id);
+  return '<div class="coin" onclick="openTrade(\''+c.id+'\')"><div class="ic">'+c.icon+'</div><div class="nm"><b>'+c.sym+'/USDT</b><small>'+c.name+'</small></div><div class="pr"><b>$'+fmt(p)+'</b><span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></div></div>'}).join('');
+ document.getElementById('coinList').innerHTML=html||'<p class="muted">مفيش نتيجة.</p>';
+ document.getElementById('topCoins').innerHTML=COINS.slice(0,4).map(c=>{const p=priceOf(c.id),ch=changeOf(c.id);
+  return '<div class="coin" onclick="openTrade(\''+c.id+'\')"><div class="ic">'+c.icon+'</div><div class="nm"><b>'+c.sym+'/USDT</b><small>'+c.name+'</small></div><div class="pr"><b>$'+fmt(p)+'</b><span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></div></div>'}).join('');
+}
+function renderTrade(){
+ const sel=document.getElementById('tradeCoin');
+ if(!sel.options.length){sel.innerHTML=COINS.map(c=>'<option value="'+c.id+'">'+c.sym+' / USDT — '+c.name+'</option>').join('');sel.onchange=renderTrade;}
+ const id=sel.value, p=priceOf(id), qty=parseFloat(document.getElementById('tradeQty').value)||0;
+ document.getElementById('tradePrice').textContent='$'+fmt(p);
+ document.getElementById('tradeCost').textContent=fmt(p*qty)+' USDT';
+}
+function openTrade(id){document.getElementById('tradeCoin').value=id;showTab('trade',document.querySelectorAll('nav button')[2]);renderTrade();}
+function showTab(name,btn){
+ document.querySelectorAll('.tabs').forEach(t=>t.classList.remove('active'));
+ document.getElementById('tab-'+name).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
+ if(btn) btn.classList.add('on');
+ if(name==='assets') renderAssets(); if(name==='trade') renderTrade();
+ window.scrollTo(0,0);
+}
+function doTrade(side){
+ const id=document.getElementById('tradeCoin').value, qty=parseFloat(document.getElementById('tradeQty').value);
+ const msg=document.getElementById('tradeMsg');
+ if(!qty||qty<=0){msg.textContent='اكتب كمية صحيحة.';return;}
+ const p=priceOf(id), cost=p*qty, sym=COINS.find(c=>c.id===id).sym;
+ if(side==='buy'){
+  if(cost>state.balance){msg.textContent='❌ الرصيد الافتراضي مش كافي. رصيدك: '+fmt(state.balance)+' USDT';return;}
+  state.balance-=cost; state.holdings[id]=(state.holdings[id]||0)+qty;
+  state.history.unshift('🟢 شراء '+qty+' '+sym+' بسعر $'+fmt(p)+' — '+fmt(cost)+' USDT');
+  msg.textContent='✅ تم الشراء التجريبي: '+qty+' '+sym;
+ }else{
+  const have=state.holdings[id]||0;
+  if(qty>have){msg.textContent='❌ معندكش الكمية دي. معاك: '+have+' '+sym;return;}
+  state.balance+=cost; state.holdings[id]=have-qty;
+  state.history.unshift('🔴 بيع '+qty+' '+sym+' بسعر $'+fmt(p)+' — '+fmt(cost)+' USDT');
+  msg.textContent='✅ تم البيع التجريبي: '+qty+' '+sym;
+ }
+ saveState(state); renderAssets(); renderHistory();
+}
+function renderHistory(){document.getElementById('history').innerHTML=state.history.length?state.history.slice(0,20).join('<br>'):'لسه مفيش صفقات.';}
+function renderAssets(){
+ document.getElementById('bal').textContent=fmt(state.balance)+' USDT';
+ document.getElementById('homeBalance').textContent=fmt(state.balance)+' USDT';
+ const rows=Object.keys(state.holdings).filter(k=>state.holdings[k]>0);
+ document.getElementById('portfolio').innerHTML=rows.length?rows.map(id=>{const c=COINS.find(x=>x.id===id);const v=state.holdings[id]*priceOf(id);
+  return '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><b>'+c.sym+'</b> <span class="muted">'+state.holdings[id]+'</span></span><b>$'+fmt(v)+'</b></div>'}).join(''):'<p class="muted">لسه مفيش عملات — جرّب تشتري من Trade.</p>';
+ renderHistory();
+}
+function resetDemo(){state={balance:10000,holdings:{},history:[]};saveState(state);renderAssets();document.getElementById('tradeMsg').textContent='تمت إعادة التعيين: 10,000 USDT';}
+document.getElementById('tradeQty').addEventListener('input',renderTrade);
+setTimeout(()=>document.getElementById('splash').classList.add('hide'),6000);
+loadPrices(); renderAssets(); setInterval(loadPrices,60000);
+</script>
+</body>
+</html>
