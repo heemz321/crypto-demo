@@ -6,213 +6,706 @@
 <meta name="theme-color" content="#0b0e11">
 <title>كريبتو — تداول تجريبي | باسكود</title>
 <style>
-:root{--bg:#0b0e11;--card:#151a20;--card2:#1d232b;--line:#232a33;--txt:#f0f2f5;--muted:#8a94a6;--accent:#00c8ce;--green:#00c087;--red:#f6465d;--yellow:#f0b90b}
+:root{--bg:#0b0e11;--bg2:#0e1216;--card:#141a20;--card2:#1b222b;--line:#222b35;--txt:#f0f2f5;--muted:#8a94a6;--muted2:#6b7686;--accent:#00c8ce;--accent2:#00e5ff;--green:#0ecb81;--red:#f6465d;--yellow:#f0b90b;--orange:#ff7a45;--purple:#a06bff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:80px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:92px;max-width:560px;margin:0 auto}
 a{color:var(--accent);text-decoration:none}
-/* Splash intro */
-#splash{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s}
+button{font-family:inherit}
+::-webkit-scrollbar{width:0;height:0}
+/* Splash */
+#splash{position:fixed;inset:0;background:linear-gradient(160deg,#0b0e11,#0d2b2e 55%,#0b0e11);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .6s;padding:20px;text-align:center}
 #splash.hide{opacity:0;pointer-events:none}
-#splash .logo{font-size:44px;font-weight:900;color:var(--accent)}
-#splash .sub{color:var(--muted);font-size:15px}
-#splash .sig{margin-top:18px;text-align:center;color:var(--txt);font-size:14px;line-height:1.9}
-#splash .sig b{color:var(--accent)}
-#splash .enter{margin-top:10px;background:var(--accent);color:#04222a;border:none;border-radius:999px;padding:12px 34px;font-size:16px;font-weight:800;cursor:pointer}
-header{padding:16px;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:20px}
+#splash .logo{font-size:52px;font-weight:900;color:var(--accent2);text-shadow:0 0 30px rgba(0,229,255,.4)}
+#splash .name{font-size:26px;font-weight:900}
+#splash .sub{color:var(--muted);font-size:15px;line-height:1.8}
+#splash .pill{background:#12343a;border:1px solid #1f5a63;color:#7fe8ef;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+#splash .sig{margin-top:14px;color:var(--txt);font-size:14px;line-height:2}
+#splash .sig b{color:var(--accent2)}
+#splash .enter{margin-top:8px;background:linear-gradient(90deg,#00c8ce,#00e5ff);color:#04222a;border:none;border-radius:999px;padding:14px 44px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 24px rgba(0,200,206,.35)}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(11,14,17,.92);backdrop-filter:blur(8px);padding:12px 16px 8px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;font-weight:900}
 header h1 span{color:var(--accent)}
-.badge-demo{background:#2a2113;color:var(--yellow);border:1px solid #6b5518;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
-.banner{background:#131a17;border:1px solid #1f4d3a;color:#7fe3b8;margin:0 16px 12px;padding:10px 12px;border-radius:10px;font-size:13px;text-align:center}
-.search{margin:0 16px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:flex;gap:8px}
-.search input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-size:15px}
-.tabs{display:none;padding:0 16px}
+.hicons{display:flex;gap:8px;align-items:center}
+.hbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer}
+.badge-demo{background:#2a2113;color:var(--yellow);border:1px solid #6b5518;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800}
+.tabs{display:none;padding:14px 16px 0;animation:fade .25s}
 .tabs.active{display:block}
-.coins{display:flex;flex-direction:column;gap:8px}
-.coin{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer}
-.coin .ic{width:42px;height:42px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:20px}
-.coin .nm{flex:1}
-.coin .nm b{font-size:16px}
-.coin .nm small{display:block;color:var(--muted);font-size:12px}
-.coin .pr{text-align:left}
-.coin .pr b{font-size:15px;display:block}
-.up{color:var(--green)}.down{color:var(--red)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .card h2{font-size:16px;margin-bottom:10px}
-.big{font-size:28px;font-weight:900}
-.muted{color:var(--muted);font-size:13px}
+.card h3{font-size:15px;margin-bottom:8px}
+.big{font-size:30px;font-weight:900;letter-spacing:.3px}
+.muted{color:var(--muted);font-size:13px;line-height:1.8}
+.small{font-size:12px;color:var(--muted2)}
+.up{color:var(--green)}.down{color:var(--red)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.btn{border:none;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer}
+.rowc{display:flex;align-items:center;gap:8px}
+.chip{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--accent);color:#04222a;border-color:var(--accent)}
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.btn{border:none;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:800;cursor:pointer}
 .btn-buy{background:var(--green);color:#fff;flex:1}
 .btn-sell{background:var(--red);color:#fff;flex:1}
-.btn-accent{background:var(--accent);color:#04222a;width:100%}
-input[type=number]{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font-size:16px;margin:8px 0}
-select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font-size:15px}
-.hist{font-size:13px;color:var(--muted);line-height:1.9}
-nav{position:fixed;bottom:0;right:0;left:0;background:#10141a;border-top:1px solid var(--line);display:flex;z-index:50}
-nav button{flex:1;background:none;border:none;color:var(--muted);padding:10px 4px 12px;font-size:12px;cursor:pointer}
-nav button.on{color:var(--accent);font-weight:800}
-nav button .e{font-size:20px;display:block}
-footer{margin:26px 16px 10px;padding:18px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:2}
+.btn-accent{background:linear-gradient(90deg,#00c8ce,#00e5ff);color:#04222a;width:100%}
+.btn-ghost{background:var(--card2);border:1px solid var(--line);color:var(--txt);flex:1}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:999px}
+input[type=number],input[type=text],select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-size:15px;margin:6px 0;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.search{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:flex;gap:8px;align-items:center}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-size:15px;margin:0;padding:0}
+/* Home */
+.balcard{background:linear-gradient(135deg,#10262b,#0f1f2a 55%,#142a1e);border:1px solid #1e4a52}
+.balcard .eye{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.quick button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px;color:var(--txt);cursor:pointer;font-size:12px;font-weight:700}
+.quick button span{display:block;font-size:22px;margin-bottom:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;cursor:pointer}
+.tile b{font-size:14px}.tile .v{font-size:15px;font-weight:800;margin-top:4px}
+.banner{border-radius:16px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden;cursor:pointer}
+.banner.b1{background:linear-gradient(120deg,#0e3a3f,#0a5c66);border:1px solid #1f7a85}
+.banner.b2{background:linear-gradient(120deg,#3a2a08,#6b4d0a);border:1px solid #8a6d1f}
+.banner.b3{background:linear-gradient(120deg,#2a1a4a,#4a2a7a);border:1px solid #6b4aa0}
+.banner b{font-size:16px;display:block;margin-bottom:4px}
+.banner p{font-size:13px;color:#d7eef0;line-height:1.7}
+.banner .cta{display:inline-block;margin-top:10px;background:#fff;color:#083038;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800}
+.dots{display:flex;gap:5px;justify-content:center;margin:-4px 0 12px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#33414f}.dots i.on{background:var(--accent)}
+.sect{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 10px}
+.sect b{font-size:16px}.sect a{font-size:13px}
+.coins{display:flex;flex-direction:column;gap:8px}
+.coin{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.coin:hover{border-color:#2f6a72}
+.coin .ic{width:42px;height:42px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0}
+.coin .nm{flex:1;min-width:0}
+.coin .nm b{font-size:15px}
+.coin .nm small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.coin .pr{text-align:left;flex-shrink:0}
+.coin .pr b{font-size:14px;display:block}
+.coin .pr span{font-size:12px;font-weight:700}
+.spark{width:64px;height:28px;flex-shrink:0}
+.star{background:none;border:none;color:var(--yellow);font-size:18px;cursor:pointer}
+/* Trade */
+.pairhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tf{display:flex;gap:4px;overflow-x:auto;margin:10px 0}
+.tf button{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.tf button.on{background:var(--accent);color:#04222a}
+canvas.chart{width:100%;height:220px;display:block;background:#0d1116;border-radius:12px;border:1px solid var(--line)}
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px}
+.ob .ask{color:var(--red)}.ob .bid{color:var(--green)}
+.ob div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #1c242e}
+.seg{display:flex;background:var(--card2);border-radius:999px;padding:3px;gap:3px}
+.seg button{flex:1;background:none;border:none;color:var(--muted);padding:8px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--accent);color:#04222a}
+.seg button.on.red{background:var(--red);color:#fff}
+.seg button.on.green{background:var(--green);color:#fff}
+.pct{display:flex;gap:6px;margin:8px 0}
+.pct button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 0;font-size:12px;font-weight:700;cursor:pointer}
+.pct button.on{border-color:var(--accent);color:var(--accent)}
+.hist{font-size:13px;color:var(--muted);line-height:2}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv:last-child{border:none}
+/* Traders / bots / earn */
+.trader{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.trader:last-child{border:none}
+.avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.tag{display:inline-block;background:#12343a;color:#7fe8ef;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;margin-inline-start:6px}
+.tag.warn{background:#2a2113;color:var(--yellow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.mini b{font-size:14px;display:block;margin:6px 0 4px}
+.mini p{font-size:12px;color:var(--muted);line-height:1.7}
+.apy{color:var(--green);font-weight:900;font-size:18px}
+.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#00c8ce,#00e5ff)}
+/* Assets */
+.piewrap{display:flex;gap:16px;align-items:center}
+.piewrap canvas{width:130px;height:130px;flex-shrink:0}
+.legend{font-size:13px;line-height:2.2;flex:1}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:120;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:560px;max-height:85vh;overflow:auto}
+.toast{position:fixed;bottom:100px;right:50%;transform:translateX(50%);background:#1b2b33;border:1px solid var(--accent);color:var(--txt);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:150;display:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+footer{margin:26px 16px 10px;padding:20px 12px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:2.1}
 footer b{color:var(--accent)}
-.note{font-size:12px;color:var(--muted);text-align:center;padding:0 16px}
+nav{position:fixed;bottom:0;right:0;left:0;background:#10141a;border-top:1px solid var(--line);display:flex;z-index:50;max-width:560px;margin:0 auto}
+nav button{flex:1;background:none;border:none;color:var(--muted);padding:9px 2px 11px;font-size:11px;cursor:pointer}
+nav button.on{color:var(--accent);font-weight:800}
+nav button .e{font-size:21px;display:block;line-height:1.2}
+nav button.trade-center .e{font-size:26px}
+.note{font-size:12px;color:var(--muted);text-align:center;padding:6px 16px;line-height:1.8}
+.warnbox{background:#2a2113;border:1px solid #6b5518;color:#ffd97a;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.9;margin-bottom:12px}
+.greenbox{background:#0e2a1e;border:1px solid #1f5a3a;color:#8be3b8;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.9;margin-bottom:12px}
 </style>
 </head>
 <body>
 <div id="splash">
-  <div class="logo">₿ كريبتو</div>
-  <div class="sub">أسعار لحظية + تداول تجريبي بفلوس وهمية</div>
+  <div class="logo">◆</div>
+  <div class="name">كريبتو <span style="color:var(--accent2)">— تداول تجريبي</span></div>
+  <div class="sub">أسعار لحظية • سبوت • فيوتشرز • نسخ تداول • بوتات • Earn<br>كلها بفلوس وهمية للتعلم والعرض بس</div>
+  <div class="pill">🧪 حساب تجريبي — 10,000 USDT وهمية</div>
   <div class="sig">فكرة وبرمجة<br><b>شركة باسكود — إبراهيم</b><br><a href="[رابط صفحة إبراهيم]">صفحة إبراهيم</a></div>
-  <button class="enter" onclick="document.getElementById('splash').classList.add('hide')">دخول التطبيق</button>
+  <button class="enter" onclick="hideSplash()">دخول التطبيق ←</button>
+  <div class="small">هيختفي لوحده بعد 5 ثواني</div>
 </div>
 
-<header><h1>كريبتو <span>تجريبي</span></h1><span class="badge-demo">🧪 تداول تجريبي — فلوس وهمية</span></header>
-<div class="banner">⚠️ دي نسخة تجريبية للتعلم والعرض بس — مفيش فلوس حقيقية ولا تداول حقيقي. رصيدك الافتراضي 10,000 USDT.</div>
+<header>
+  <h1>كريبتو <span>تجريبي</span></h1>
+  <div class="hicons">
+    <span class="badge-demo">🧪 تجريبي</span>
+    <button class="hbtn" onclick="toast('🔔 مفيش إشعارات جديدة — حساب تجريبي')" title="إشعارات">🔔</button>
+    <button class="hbtn" onclick="showTab('assets')" title="حسابي">👤</button>
+  </div>
+</header>
+<div class="note" id="priceSrc">جارِ تحميل الأسعار الحقيقية من CoinGecko…</div>
 
-<!-- Home -->
+<!-- ============ HOME ============ -->
 <section class="tabs active" id="tab-home">
-  <div class="card"><div class="muted">إجمالي الرصيد الافتراضي</div><div class="big" id="homeBalance">10,000 USDT</div><div class="muted" id="homeNote">محفظة تجريبية — localStorage على جهازك بس</div></div>
-  <div class="card"><h2>🔥 الأكثر تداولاً</h2><div class="coins" id="topCoins"></div></div>
-  <div class="card"><h2>💡 إزاي تستخدم التطبيق؟</h2><p class="muted" style="line-height:2">1) شوف الأسعار في Markets<br>2) جرّب تشتري وتبيع بفلوس وهمية في Trade<br>3) تابع محفظتك في Assets<br>4) Earn معلومات عن الادخار والستيكينج (عرض بس)</p></div>
+  <div class="card balcard">
+    <div class="row"><span class="muted">إجمالي الرصيد الافتراضي (USDT) 👁</span><button class="eye" onclick="toggleEye()" id="eyeBtn">👁️</button></div>
+    <div class="big" id="homeBalance">10,000.00 USDT</div>
+    <div class="row" style="margin-top:4px"><span class="muted" id="homePnl">الربح/الخسارة اليوم: <b class="up" id="homePnlV">+0.00 USDT</b></span><span class="small">≈ <span id="homeEgp">—</span> جنيه (تقديري)</span></div>
+    <div class="row" style="margin-top:12px;gap:8px">
+      <button class="btn btn-accent btn-sm" style="flex:1" onclick="openModal('deposit')">⬇️ إيداع تجريبي</button>
+      <button class="btn btn-ghost btn-sm" style="flex:1" onclick="openModal('withdraw')">⬆️ سحب تجريبي</button>
+      <button class="btn btn-ghost btn-sm" style="flex:1" onclick="toast('🔄 التحويل الداخلي تجريبي — اختار عملة من Assets')">🔄 تحويل</button>
+    </div>
+  </div>
+
+  <div class="quick">
+    <button onclick="showTab('trade')"><span>💱</span>تداول</button>
+    <button onclick="openModal('deposit')"><span>💳</span>شراء USDT</button>
+    <button onclick="showTab('copy')"><span>👥</span>نسخ تداول</button>
+    <button onclick="showTab('earn')"><span>💰</span>Earn</button>
+  </div>
+
+  <div class="tiles">
+    <div class="tile" onclick="showTab('markets')"><b>🪙 كريبتو</b><div class="v" id="tileBtc">BTC —</div><div class="small">السوق كله في Markets</div></div>
+    <div class="tile" onclick="toast('📈 الأسهم (TradFi) عرض تجريبي — NVDA +1.10%')"><b>📈 أسهم</b><div class="v">NVDA <span class="up">+1.10%</span></div><div class="small">أبل • تسلا • إنفيديا</div></div>
+    <div class="tile" onclick="toast('⛓️ Onchain عرض تجريبي — عملات جديدة على السلسلة')"><b>⛓️ Onchain</b><div class="v">عملات جديدة <span class="up">+0.02%</span></div><div class="small">إيردروبات وتوكنات جديدة</div></div>
+    <div class="tile" onclick="toast('🥇 TradFi عرض تجريبي — الذهب +0.92%')"><b>🥇 TradFi</b><div class="v">الذهب <span class="up">+0.92%</span></div><div class="small">ذهب • فوركس • مؤشرات</div></div>
+  </div>
+
+  <div id="banners">
+    <div class="banner b1" onclick="showTab('earn')"><b>🎁 عرض الترحيب التجريبي</b><p>ابدأ بـ 10,000 USDT وهمية وجرّب كل حاجة من غير ما تخسر جنيه واحد.</p><span class="cta">ابدأ التداول التجريبي ←</span></div>
+    <div class="banner b2" onclick="showTab('copy')" style="display:none"><b>👥 انسخ أفضل المتداولين (تجريبي)</b><p>متداولين بعائد +180% في 90 يوم — انسخهم بفلوس وهمية وشوف النتيجة.</p><span class="cta">شوف المتصدرين ←</span></div>
+    <div class="banner b3" onclick="showTab('bots')" style="display:none"><b>🤖 بوتات تداول تجريبية</b><p>جريد بوت و DCA شغالين لوحدهم — جرّبهم من غير مخاطرة.</p><span class="cta">شغّل بوت تجريبي ←</span></div>
+  </div>
+  <div class="dots"><i class="on" id="dot0"></i><i id="dot1"></i><i id="dot2"></i></div>
+
+  <div class="sect"><b>🔥 المفضلة والرائجة</b><a href="#" onclick="showTab('markets');return false">كل العملات ←</a></div>
+  <div class="chiprow" id="homeFilter">
+    <button class="chip on" onclick="setHomeFilter('trending',this)">🔥 الرائجة</button>
+    <button class="chip" onclick="setHomeFilter('gainers',this)">📈 الرابحة</button>
+    <button class="chip" onclick="setHomeFilter('losers',this)">📉 الخاسرة</button>
+    <button class="chip" onclick="setHomeFilter('fav',this)">⭐ المفضلة</button>
+  </div>
+  <div class="coins" id="topCoins"></div>
+
+  <div class="sect"><b>📰 أخبار السوق (للقراءة)</b><a href="#" onclick="toast('📰 الأخبار للعرض بس — الأسعار من CoinGecko');return false">المزيد ←</a></div>
+  <div class="card" style="margin-bottom:8px"><b style="font-size:14px">₿ البيتكوين يحافظ على مستوياته فوق الدعم الرئيسي</b><p class="muted" style="margin-top:6px">محللون: السيولة بتزيد في السوق والمتداولين بيراقبوا كسر المقاومة الجاية. الخبر للقراءة بس ومش نصيحة استثمارية.</p><div class="small" style="margin-top:6px">منذ ساعتين • كريبتو نيوز</div></div>
+  <div class="card" style="margin-bottom:8px"><b style="font-size:14px">Ξ الإيثريوم: نشاط الشبكة بيرتفع مع موجة الستيكينج</b><p class="muted" style="margin-top:6px">عوائد الستيكينج التجريبية في قسم Earn بتوصل لحد 4.5% سنويًا — جرّبها بفلوس وهمية.</p><div class="small" style="margin-top:6px">منذ 5 ساعات • كريبتو نيوز</div></div>
+  <div class="card"><b style="font-size:14px">🚀 عملات جديدة بتنزل كل أسبوع في Launchpool</b><p class="muted" style="margin-top:6px">تابع قسم Earn عشان تشوف المشاريع الجديدة وعوائدها التقديرية قبل أي حد.</p><div class="small" style="margin-top:6px">أمس • كريبتو نيوز</div></div>
+
+  <div class="sect"><b>🎓 اتعلم التداول</b></div>
+  <div class="grid2">
+    <div class="mini" onclick="showTab('trade')"><span style="font-size:24px">📊</span><b>يعني إيه سبوت؟</b><p>بتشتري العملة نفسها وتملكها — أبسط طريقة تبدأ بيها.</p></div>
+    <div class="mini" onclick="showTab('futures')"><span style="font-size:24px">⚡</span><b>يعني إيه فيوتشرز؟</b><p>بتتوقع السعر يطلع أو ينزل برافعة مالية — مخاطرة عالية.</p></div>
+    <div class="mini" onclick="showTab('copy')"><span style="font-size:24px">👥</span><b>نسخ التداول</b><p>صفقات متداول محترف بتتكرر عندك تلقائي.</p></div>
+    <div class="mini" onclick="showTab('bots')"><span style="font-size:24px">🤖</span><b>بوتات التداول</b><p>استراتيجية شغالة 24 ساعة من غير ما تتابع الشاشة.</p></div>
+  </div>
 </section>
 
-<!-- Markets -->
+<!-- ============ MARKETS ============ -->
 <section class="tabs" id="tab-markets">
-  <div class="search">🔍 <input id="q" placeholder="ابحث عن عملة… BTC, ETH…" oninput="renderCoins()"></div>
+  <div class="search">🔍 <input id="q" placeholder="ابحث عن عملة… BTC, ETH, SOL…" oninput="renderCoins()"></div>
+  <div class="chiprow" id="mktFilter">
+    <button class="chip on" onclick="setMktFilter('all',this)">الكل</button>
+    <button class="chip" onclick="setMktFilter('trending',this)">🔥 الرائجة</button>
+    <button class="chip" onclick="setMktFilter('gainers',this)">📈 الرابحة</button>
+    <button class="chip" onclick="setMktFilter('losers',this)">📉 الخاسرة</button>
+    <button class="chip" onclick="setMktFilter('new',this)">🆕 الجديدة</button>
+    <button class="chip" onclick="setMktFilter('fav',this)">⭐ المفضلة</button>
+  </div>
+  <div class="row" style="margin-bottom:10px"><span class="muted" id="mktCount">— عملة</span>
+    <select id="sortSel" onchange="renderCoins()" style="width:auto;margin:0;padding:8px 10px;font-size:13px"><option value="vol">ترتيب: حسب الحجم</option><option value="chgDesc">الأعلى ارتفاعًا</option><option value="chgAsc">الأعلى انخفاضًا</option><option value="priceDesc">الأعلى سعرًا</option><option value="name">أبجدي</option></select>
+  </div>
+  <div class="card" style="padding:12px 16px"><div class="row"><span class="muted">إجمالي سوق الكريبتو (تقديري)</span><b id="mktCap">—</b></div><div class="row" style="margin-top:6px"><span class="muted">حجم التداول 24 ساعة</span><b id="mktVol">—</b></div><div class="row" style="margin-top:6px"><span class="muted">هيمنة البيتكوين</span><b id="mktDom">—</b></div></div>
   <div class="coins" id="coinList"></div>
-  <p class="note" id="priceSrc">جارِ تحميل الأسعار من CoinGecko…</p>
+  <p class="note">اضغط على أي عملة عشان تفتح شاشة التداول بتاعتها • الأسعار لحظية من CoinGecko وبتتحدث كل دقيقة</p>
 </section>
 
-<!-- Trade -->
+<!-- ============ TRADE ============ -->
 <section class="tabs" id="tab-trade">
-  <div class="card"><h2>💱 تداول تجريبي</h2>
-    <label class="muted">اختر العملة</label>
+  <div class="seg" style="margin-bottom:12px">
+    <button class="on" id="segSpot" onclick="setTradeMode('spot')">سبوت</button>
+    <button id="segFut" onclick="showTab('futures')">فيوتشرز ⚡</button>
+  </div>
+  <div class="card">
+    <div class="pairhead">
+      <div><div class="rowc"><b style="font-size:19px" id="pairName">BTC/USDT</b><button class="star" id="favStar" onclick="toggleFav()">☆</button></div>
+      <div class="small" id="pairSub">بيتكوين • سبوت</div></div>
+      <div style="text-align:left"><div style="font-size:21px;font-weight:900" id="tradePriceBig">—</div><div id="tradeChgBig" class="up" style="font-weight:800">—</div></div>
+    </div>
+    <div class="row" style="margin-top:10px;font-size:12px;color:var(--muted)"><span>أعلى 24س: <b style="color:var(--txt)" id="h24">—</b></span><span>أدنى 24س: <b style="color:var(--txt)" id="l24">—</b></span><span>حجم 24س: <b style="color:var(--txt)" id="v24">—</b></span></div>
+    <div class="tf" id="tfRow">
+      <button onclick="setTF('15m',this)">15m</button><button onclick="setTF('1h',this)">1h</button><button class="on" onclick="setTF('4h',this)">4h</button><button onclick="setTF('1d',this)">1D</button><button onclick="setTF('1w',this)">1W</button>
+    </div>
+    <canvas class="chart" id="candleChart" width="520" height="220"></canvas>
+    <div class="row" style="margin-top:8px;font-size:12px;color:var(--muted)"><span>EMA(5/10/20) • RSI: <b style="color:var(--txt)" id="rsiVal">—</b></span><span id="chartSrc">شموع تجريبية من السعر الحالي</span></div>
+  </div>
+
+  <div class="card">
+    <h3>📖 دفتر الأوامر (محاكاة لحظية)</h3>
+    <div class="ob"><div><div style="color:var(--red);font-weight:800;margin-bottom:4px">بيع (Asks)</div><div id="asks"></div></div>
+    <div><div style="color:var(--green);font-weight:800;margin-bottom:4px">شراء (Bids)</div><div id="bids"></div></div></div>
+    <div class="row" style="margin-top:10px"><span class="muted">آخر سعر</span><b id="lastPx">—</b><span class="muted">السبريد: <b id="spreadV" style="color:var(--txt)">—</b></span></div>
+    <h3 style="margin-top:14px">⚡ آخر الصفقات (محاكاة)</h3>
+    <div id="recentTrades" style="font-size:12px;line-height:2"></div>
+  </div>
+
+  <div class="card">
+    <h3>💱 تنفيذ أمر — <span id="tradePairLbl">BTC/USDT</span> <span class="tag">تجريبي</span></h3>
+    <div class="row" style="margin-bottom:6px"><span class="muted">اختر العملة</span><span class="muted">رصيدك: <b style="color:var(--txt)" id="tradeBal">10,000 USDT</b></span></div>
     <select id="tradeCoin"></select>
-    <div class="row" style="margin-top:10px"><span class="muted">السعر الحالي</span><b id="tradePrice">—</b></div>
-    <label class="muted">الكمية</label>
-    <input type="number" id="tradeQty" value="0.01" min="0" step="any">
-    <div class="row"><span class="muted">التكلفة</span><b id="tradeCost">—</b></div>
-    <div class="row" style="margin-top:12px;gap:10px"><button class="btn btn-buy" onclick="doTrade('buy')">🟢 شراء</button><button class="btn btn-sell" onclick="doTrade('sell')">🔴 بيع</button></div>
+    <div class="seg" style="margin:8px 0">
+      <button class="on" id="ordMarket" onclick="setOrderType('market')">سوق (Market)</button>
+      <button id="ordLimit" onclick="setOrderType('limit')">حد (Limit)</button>
+    </div>
+    <div id="limitRow" style="display:none"><label class="muted">سعر الحد (USDT)</label><input type="number" id="limitPrice" step="any" placeholder="مثال: 90000"></div>
+    <label class="muted">الكمية (<span id="qtySym">BTC</span>)</label>
+    <input type="number" id="tradeQty" value="0.001" min="0" step="any">
+    <div class="pct"><button onclick="setPct(25,this)">25%</button><button onclick="setPct(50,this)">50%</button><button onclick="setPct(75,this)">75%</button><button onclick="setPct(100,this)">100%</button></div>
+    <div class="kv"><span class="muted">السعر الحالي</span><b id="tradePrice">—</b></div>
+    <div class="kv"><span class="muted">التكلفة التقديرية</span><b id="tradeCost">—</b></div>
+    <div class="kv"><span class="muted">الرسوم التقديرية (0.1% — تجريبي)</span><b id="tradeFee">—</b></div>
+    <div class="row" style="margin-top:12px;gap:10px"><button class="btn btn-buy" onclick="doTrade('buy')">🟢 شراء <span id="buySym">BTC</span></button><button class="btn btn-sell" onclick="doTrade('sell')">🔴 بيع <span id="sellSym">BTC</span></button></div>
     <p class="muted" style="margin-top:10px" id="tradeMsg"></p>
   </div>
-  <div class="card"><h2>📜 سجل التداول التجريبي</h2><div class="hist" id="history">لسه مفيش صفقات.</div></div>
+
+  <div class="card"><h3>📜 أوامري وصفقاتي التجريبية</h3><div class="hist" id="history">لسه مفيش صفقات.</div>
+    <div class="row" style="margin-top:10px"><button class="btn btn-ghost btn-sm" onclick="resetDemo()">🔄 إعادة تعيين المحفظة (10,000 USDT)</button></div></div>
 </section>
 
-<!-- Earn -->
+<!-- ============ FUTURES ============ -->
+<section class="tabs" id="tab-futures">
+  <div class="warnbox">⚡ <b>فيوتشرز تجريبي بس</b> — فلوس وهمية، مفيش فلوس حقيقية ولا خسارة حقيقية. الرافعة المالية بتضخّم الربح والخسارة مع بعض، فجرّب بحذر حتى في التجريبي.</div>
+  <div class="card">
+    <div class="row"><b style="font-size:17px" id="futPair">BTC/USDT دائم</b><span class="tag">تجريبي</span></div>
+    <div class="row" style="margin-top:8px"><span class="muted">السعر</span><b id="futPrice" style="font-size:20px">—</b><span id="futChg" class="up">—</span></div>
+    <div class="kv"><span class="muted">معدل التمويل (Funding)</span><b>0.0100% / 8 ساعات</b></div>
+    <div class="kv"><span class="muted">سعر التصفية التقديري (لونج)</span><b id="liqLong">—</b></div>
+    <div class="kv"><span class="muted">سعر التصفية التقديري (شورت)</span><b id="liqShort">—</b></div>
+    <label class="muted">العملة</label><select id="futCoin"></select>
+    <div class="seg" style="margin:8px 0"><button class="on" onclick="setMargin('cross',this)">Cross</button><button onclick="setMargin('isolated',this)">Isolated</button></div>
+    <label class="muted">الرافعة المالية: <b id="levVal" style="color:var(--accent)">10x</b></label>
+    <input type="range" id="levSlider" min="1" max="125" value="10" oninput="updLev()">
+    <div class="row small"><span>1x</span><span>25x</span><span>50x</span><span>75x</span><span>125x</span></div>
+    <label class="muted">الهامش (USDT وهمي)</label><input type="number" id="futMargin" value="100" min="1" step="any">
+    <div class="kv"><span class="muted">حجم الصفقة التقديري</span><b id="futSize">—</b></div>
+    <div class="row" style="margin-top:12px;gap:10px"><button class="btn btn-buy" onclick="openFut('long')">🟢 لونج (شراء)</button><button class="btn btn-sell" onclick="openFut('short')">🔴 شورت (بيع)</button></div>
+    <p class="muted" style="margin-top:10px" id="futMsg"></p>
+  </div>
+  <div class="card"><h3>📊 مراكزي المفتوحة (تجريبي)</h3><div id="futPositions"><p class="muted">مفيش مراكز مفتوحة — افتح أول مركز تجريبي فوق.</p></div></div>
+  <div class="card"><h3>💡 إزاي الفيوتشرز بيشتغل؟</h3><p class="muted">لونج = بتكسب لو السعر طلع. شورت = بتكسب لو السعر نزل. الرافعة 10x يعني حركة 1% في السعر = 10% على هامشك. لو السعر وصل لسعر التصفية بتخسر الهامش كله — حتى في التجريبي جرّب بمبالغ صغيرة.</p></div>
+</section>
+
+<!-- ============ COPY TRADING ============ -->
+<section class="tabs" id="tab-copy">
+  <div class="greenbox">👥 <b>نسخ التداول — تجريبي</b> — اختار متداول من المتصدرين، حدد مبلغ وهمي، وصفقاته بتتكرر عندك (محاكاة). المتداولين هنا شخصيات تجريبية للعرض.</div>
+  <div class="chiprow"><button class="chip on" onclick="toast('الترتيب: حسب العائد')">حسب العائد</button><button class="chip" onclick="toast('الترتيب: حسب عدد الناسخين')">الأكثر نسخًا</button><button class="chip" onclick="toast('الترتيب: حسب نسبة الفوز')">نسبة الفوز</button></div>
+  <div class="card"><div id="traders"></div></div>
+  <div class="card"><h3>📋 اللي بنسخهم (تجريبي)</h3><div id="myCopies"><p class="muted">لسه مش بتنسخ حد — اضغط "نسخ" عند أي متداول.</p></div></div>
+</section>
+
+<!-- ============ BOTS ============ -->
+<section class="tabs" id="tab-bots">
+  <div class="greenbox">🤖 <b>بوتات التداول — تجريبي</b> — البوتات هنا محاكاة: بتشتغل على فلوس وهمية وبتوريك إزاي الاستراتيجية بتشتغل من غير ما تتابع الشاشة.</div>
+  <div class="grid2">
+    <div class="mini"><span style="font-size:26px">🔲</span><b>سبوت جريد بوت</b><p>بيشتري رخيص ويبيع غالي في نطاق سعري محدد، تلقائي.</p><div class="apy" style="font-size:15px">عائد تقديري: +8~25% / شهر</div><button class="btn btn-accent btn-sm" style="margin-top:10px" onclick="startBot('سبوت جريد بوت','BTC')">تشغيل تجريبي</button></div>
+    <div class="mini"><span style="font-size:26px">📉</span><b>فيوتشرز جريد بوت</b><p>جريد على العقود الدائمة برافعة صغيرة — مخاطرة أعلى.</p><div class="apy" style="font-size:15px">عائد تقديري: +12~40% / شهر</div><button class="btn btn-accent btn-sm" style="margin-top:10px" onclick="startBot('فيوتشرز جريد بوت','ETH')">تشغيل تجريبي</button></div>
+    <div class="mini"><span style="font-size:26px">💵</span><b>DCA — شراء دوري</b><p>بيشتري مبلغ ثابت كل يوم/أسبوع مهما كان السعر.</p><div class="apy" style="font-size:15px">مثالي للمبتدئين</div><button class="btn btn-accent btn-sm" style="margin-top:10px" onclick="startBot('بوت DCA','BTC')">تشغيل تجريبي</button></div>
+    <div class="mini"><span style="font-size:26px">🧠</span><b>بوت ذكي (AI)</b><p>بيختار الاستراتيجية المناسبة حسب حالة السوق تلقائي.</p><div class="apy" style="font-size:15px">عائد تقديري: +5~18% / شهر</div><button class="btn btn-accent btn-sm" style="margin-top:10px" onclick="startBot('بوت ذكي AI','SOL')">تشغيل تجريبي</button></div>
+    <div class="mini"><span style="font-size:26px">⚖️</span><b>إعادة توازن المحفظة</b><p>بيحافظ على نسب عملاتك ثابتة وبيعادلها تلقائي.</p><div class="apy" style="font-size:15px">للمحافظ طويلة المدى</div><button class="btn btn-accent btn-sm" style="margin-top:10px" onclick="startBot('بوت إعادة توازن','ETH')">تشغيل تجريبي</button></div>
+    <div class="mini"><span style="font-size:26px">📋</span><b>نسخ بوتات</b><p>انسخ بوت ناجح جاهز بإعداداته زي ما هو.</p><div class="apy" style="font-size:15px">أكتر من 1,200 بوت جاهز</div><button class="btn btn-accent btn-sm" style="margin-top:10px" onclick="startBot('بوت منسوخ جاهز','BTC')">تشغيل تجريبي</button></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>🤖 بوتاتي الشغالة (تجريبي)</h3><div id="myBots"><p class="muted">مفيش بوتات شغالة — شغّل أول بوت من فوق.</p></div></div>
+</section>
+
+<!-- ============ EARN ============ -->
 <section class="tabs" id="tab-earn">
-  <div class="card"><h2>💰 Earn — عرض بس</h2><p class="muted" style="line-height:2">منتجات ادخار وستيكينج زي منصات التداول، للعرض والتعلم بس:<br>• ادخار مرن — عائد تقديري<br>• ستيكينج ETH / SOL<br>• Launchpool — مشاريع جديدة<br><br>⚠️ مفيش إيداع حقيقي هنا.</p></div>
+  <div class="greenbox">💰 <b>Earn — عرض تجريبي</b> — كل المنتجات هنا للعرض والتعلم بس. الاشتراك بيخصم من رصيدك الوهمي وبيضيف عائد تقديري، ومفيش إيداع حقيقي.</div>
+  <div class="grid2" id="earnGrid"></div>
+  <div class="card" style="margin-top:12px"><h3>📦 اشتراكاتي في Earn (تجريبي)</h3><div id="myEarn"><p class="muted">لسه مشتركتش في حاجة — اختار منتج من فوق.</p></div></div>
+  <div class="card"><h3>❓ أسئلة شائعة</h3>
+    <div class="kv"><span>الادخار المرن أقدر أسحب منه إمتى؟</span><b>أي وقت</b></div>
+    <div class="kv"><span>الستيكينج المقفل؟</span><b>بعد مدة القفل</b></div>
+    <div class="kv"><span>العائد مضمون؟</span><b>لا — تقديري ومتغير</b></div>
+  </div>
 </section>
 
-<!-- Assets -->
+<!-- ============ ASSETS ============ -->
 <section class="tabs" id="tab-assets">
-  <div class="card"><div class="muted">الرصيد المتاح (USDT وهمي)</div><div class="big" id="bal">10,000 USDT</div></div>
-  <div class="card"><h2>📦 محفظتي التجريبية</h2><div id="portfolio"></div></div>
-  <div class="card"><button class="btn btn-accent" onclick="resetDemo()">🔄 إعادة تعيين المحفظة التجريبية (10,000 USDT)</button></div>
+  <div class="card balcard">
+    <div class="muted">إجمالي الأصول (تجريبي)</div>
+    <div class="big" id="bal">10,000.00 USDT</div>
+    <div class="muted" id="balBreak">متاح: 10,000 USDT • مستثمر: 0 USDT</div>
+    <div class="row" style="margin-top:12px;gap:8px">
+      <button class="btn btn-accent btn-sm" style="flex:1" onclick="openModal('deposit')">⬇️ إيداع</button>
+      <button class="btn btn-ghost btn-sm" style="flex:1" onclick="openModal('withdraw')">⬆️ سحب</button>
+      <button class="btn btn-ghost btn-sm" style="flex:1" onclick="openModal('transfer')">🔄 تحويل</button>
+    </div>
+  </div>
+  <div class="seg" style="margin-bottom:12px"><button class="on">نظرة عامة</button><button onclick="toast('حساب السبوت: نفس الرصيد التجريبي')">سبوت</button><button onclick="showTab('futures')">فيوتشرز</button><button onclick="showTab('earn')">Earn</button></div>
+  <div class="card"><h3>🥧 توزيع المحفظة</h3>
+    <div class="piewrap"><canvas id="pieChart" width="130" height="130"></canvas><div class="legend" id="pieLegend"></div></div>
+  </div>
+  <div class="card"><h3>📦 أصولي</h3><div id="portfolio"></div></div>
+  <div class="card"><h3>🧾 سجل المعاملات (تجريبي)</h3><div class="hist" id="txHistory">لسه مفيش معاملات — كل عملياتك هتظهر هنا.</div></div>
+  <div class="card"><h3>🛡️ أمان الحساب (تجريبي)</h3><p class="muted">الحساب ده تجريبي على جهازك بس (localStorage) — مفيش كلمة سر ولا بيانات حقيقية بتتبعت لأي حد. لو مسحت بيانات المتصفح، الرصيد التجريبي بيرجع 10,000 USDT.</p>
+    <button class="btn btn-accent" style="margin-top:12px" onclick="resetDemo()">🔄 إعادة تعيين كل حاجة (10,000 USDT)</button></div>
 </section>
 
 <footer>
   فكرة وبرمجة: <b>شركة باسكود — إبراهيم</b><br>
   <a href="[رابط صفحة إبراهيم]">صفحة إبراهيم</a><br>
-  <span>نسخة تجريبية — تداول وهمي، مفيش فلوس حقيقية</span>
+  <span>نسخة تجريبية للتعلم والعرض — تداول وهمي، مفيش فلوس حقيقية، والأسعار من CoinGecko</span><br>
+  <span class="small">التداول في العملات الرقمية مخاطرة عالية — التطبيق ده للتعلم بس ومش نصيحة استثمارية</span>
 </footer>
 
 <nav>
   <button class="on" onclick="showTab('home',this)"><span class="e">🏠</span>الرئيسية</button>
   <button onclick="showTab('markets',this)"><span class="e">📈</span>Markets</button>
-  <button onclick="showTab('trade',this)"><span class="e">💱</span>Trade</button>
-  <button onclick="showTab('earn',this)"><span class="e">💰</span>Earn</button>
+  <button class="trade-center" onclick="showTab('trade',this)"><span class="e">💱</span>Trade</button>
+  <button onclick="showTab('copy',this)"><span class="e">👥</span>نسخ</button>
   <button onclick="showTab('assets',this)"><span class="e">👛</span>Assets</button>
 </nav>
+<div style="position:fixed;bottom:86px;left:12px;z-index:45;display:flex;flex-direction:column;gap:8px">
+  <button class="hbtn" style="width:44px;height:44px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.5)" onclick="showTab('futures')" title="فيوتشرز">⚡</button>
+  <button class="hbtn" style="width:44px;height:44px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.5)" onclick="showTab('bots')" title="بوتات">🤖</button>
+  <button class="hbtn" style="width:44px;height:44px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.5)" onclick="showTab('earn')" title="Earn">💰</button>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="box"><h3 id="modalTitle">إيداع تجريبي</h3><p class="muted" id="modalText"></p>
+    <label class="muted">المبلغ (USDT وهمي)</label><input type="number" id="modalAmt" value="1000" min="1" step="any">
+    <div class="row" style="gap:10px;margin-top:8px"><button class="btn btn-accent" style="flex:1" id="modalOk" onclick="confirmModal()">تأكيد</button><button class="btn btn-ghost" onclick="closeModal()">إلغاء</button></div>
+    <p class="note" style="margin-top:10px">⚠️ عملية وهمية 100% — مفيش فلوس حقيقية بتتحرك.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const COINS=[
- {id:'bitcoin',sym:'BTC',name:'Bitcoin',icon:'₿'},
- {id:'ethereum',sym:'ETH',name:'Ethereum',icon:'Ξ'},
- {id:'tether',sym:'USDT',name:'Tether',icon:'₮'},
- {id:'binancecoin',sym:'BNB',name:'BNB',icon:'B'},
- {id:'solana',sym:'SOL',name:'Solana',icon:'◎'},
- {id:'ripple',sym:'XRP',name:'XRP',icon:'✕'},
- {id:'dogecoin',sym:'DOGE',name:'Dogecoin',icon:'Ð'},
- {id:'cardano',sym:'ADA',name:'Cardano',icon:'₳'},
- {id:'tron',sym:'TRX',name:'TRON',icon:'T'},
- {id:'chainlink',sym:'LINK',name:'Chainlink',icon:'⬡'}
+/* ===== Data ===== */
+var COINS=[
+ {id:'bitcoin',sym:'BTC',name:'Bitcoin',icon:'₿',isNew:false},
+ {id:'ethereum',sym:'ETH',name:'Ethereum',icon:'Ξ',isNew:false},
+ {id:'tether',sym:'USDT',name:'Tether',icon:'₮',isNew:false},
+ {id:'binancecoin',sym:'BNB',name:'BNB',icon:'B',isNew:false},
+ {id:'solana',sym:'SOL',name:'Solana',icon:'◎',isNew:false},
+ {id:'ripple',sym:'XRP',name:'XRP',icon:'✕',isNew:false},
+ {id:'dogecoin',sym:'DOGE',name:'Dogecoin',icon:'Ð',isNew:false},
+ {id:'cardano',sym:'ADA',name:'Cardano',icon:'₳',isNew:false},
+ {id:'tron',sym:'TRX',name:'TRON',icon:'T',isNew:false},
+ {id:'chainlink',sym:'LINK',name:'Chainlink',icon:'⬡',isNew:false},
+ {id:'avalanche-2',sym:'AVAX',name:'Avalanche',icon:'▲',isNew:false},
+ {id:'polkadot',sym:'DOT',name:'Polkadot',icon:'●',isNew:false},
+ {id:'litecoin',sym:'LTC',name:'Litecoin',icon:'Ł',isNew:false},
+ {id:'polygon-ecosystem-token',sym:'POL',name:'Polygon',icon:'⬢',isNew:false},
+ {id:'uniswap',sym:'UNI',name:'Uniswap',icon:'🦄',isNew:false},
+ {id:'near',sym:'NEAR',name:'NEAR Protocol',icon:'N',isNew:false},
+ {id:'aptos',sym:'APT',name:'Aptos',icon:'A',isNew:false},
+ {id:'arbitrum',sym:'ARB',name:'Arbitrum',icon:'◆',isNew:false},
+ {id:'sui',sym:'SUI',name:'Sui',icon:'💧',isNew:false},
+ {id:'pepe',sym:'PEPE',name:'Pepe',icon:'🐸',isNew:true},
+ {id:'shiba-inu',sym:'SHIB',name:'Shiba Inu',icon:'🐕',isNew:false},
+ {id:'cosmos',sym:'ATOM',name:'Cosmos',icon:'⚛',isNew:false},
+ {id:'filecoin',sym:'FIL',name:'Filecoin',icon:'◉',isNew:false},
+ {id:'render-token',sym:'RENDER',name:'Render',icon:'▣',isNew:true},
+ {id:'sei-network',sym:'SEI',name:'Sei',icon:'S',isNew:true}
 ];
-const FALLBACK={bitcoin:{usd:97400,usd_24h_change:1.8},ethereum:{usd:3350,usd_24h_change:2.4},tether:{usd:1,usd_24h_change:0},binancecoin:{usd:690,usd_24h_change:0.9},solana:{usd:215,usd_24h_change:3.1},ripple:{usd:2.4,usd_24h_change:-1.2},dogecoin:{usd:0.32,usd_24h_change:4.5},cardano:{usd:0.95,usd_24h_change:-0.8},tron:{usd:0.27,usd_24h_change:0.5},chainlink:{usd:22.5,usd_24h_change:1.1}};
-let prices={}; let demoMode=false;
-function loadState(){try{return JSON.parse(localStorage.getItem('cryptoDemo'))||{balance:10000,holdings:{},history:[]}}catch(e){return{balance:10000,holdings:{},history:[]}}}
-function saveState(s){localStorage.setItem('cryptoDemo',JSON.stringify(s))}
-let state=loadState();
-if(!localStorage.getItem('cryptoDemo')) saveState(state);
-function fmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
-function priceOf(id){return prices[id]?prices[id].usd:(FALLBACK[id]?FALLBACK[id].usd:0)}
-function changeOf(id){return prices[id]?prices[id].usd_24h_change:(FALLBACK[id]?FALLBACK[id].usd_24h_change:0)}
+var FALLBACK={bitcoin:[92000,1.8,42000000000],ethereum:[3200,2.4,18000000000],tether:[1,0.01,55000000000],binancecoin:[640,0.9,1800000000],solana:[205,3.1,4200000000],ripple:[2.1,-1.2,3100000000],dogecoin:[0.31,4.5,2800000000],cardano:[0.85,-0.8,900000000],tron:[0.26,0.5,700000000],chainlink:[21.5,1.1,800000000],'avalanche-2':[38,-2.1,600000000],polkadot:[6.8,-0.6,300000000],litecoin:[105,1.4,700000000],'polygon-ecosystem-token':[0.42,-1.5,250000000],uniswap:[12.5,2.2,300000000],near:[4.6,3.8,250000000],aptos:[8.2,-0.9,200000000],arbitrum:[0.72,1.9,280000000],sui:[4.4,5.2,900000000],pepe:[0.000018,8.4,1200000000],'shiba-inu':[0.000021,-2.4,400000000],cosmos:[5.1,0.7,150000000],filecoin:[4.9,-1.1,180000000],'render-token':[7.8,6.1,220000000],'sei-network':[0.38,2.9,160000000]};
+var TRADERS=[
+ {name:'أحمد المتداول',tag:'🥇 نخبة',roi:182.4,win:78,followers:12480,draw:-8.2,avatar:'🧑‍💼',days:210},
+ {name:'سارة كريبتو',tag:'🥇 نخبة',roi:156.7,win:74,followers:9320,draw:-6.5,avatar:'👩‍💼',days:180},
+ {name:'كابتن مون',tag:'🚀 صاعد',roi:214.9,win:69,followers:5810,draw:-14.3,avatar:'🧑‍🚀',days:95},
+ {name:'ليلى تريد',tag:'🛡️ محافظ',roi:64.3,win:82,followers:15230,draw:-3.1,avatar:'👩‍🎓',days:320},
+ {name:'عمر السكالب',tag:'⚡ سكالبينج',roi:98.5,win:71,followers:4210,draw:-11.8,avatar:'🧑‍💻',days:140},
+ {name:'مستر هودل',tag:'💎 هودل',roi:87.2,win:88,followers:20840,draw:-4.4,avatar:'🧔',days:410}
+];
+var EARN=[
+ {name:'ادخار مرن USDT',apy:'6.5%',desc:'اسحب أي وقت • عائد يومي تقديري',icon:'💵',type:'flex'},
+ {name:'ستيكينج ETH',apy:'4.2%',desc:'قفل 30 يوم • عائد تقديري',icon:'Ξ',type:'stake'},
+ {name:'ستيكينج SOL',apy:'7.1%',desc:'قفل 30 يوم • عائد تقديري',icon:'◎',type:'stake'},
+ {name:'Launchpool — مشروع جديد',apy:'32%',desc:'شارك بـ USDT وخد توكنات جديدة',icon:'🚀',type:'pool'},
+ {name:'PoolX — مشاريع مميزة',apy:'18.5%',desc:'قفل 7 أيام • مكافآت توكنات',icon:'🎁',type:'pool'},
+ {name:'Shark Fin — حماية رأس المال',apy:'12%',desc:'عائد مضمون جزئيًا (تجريبي)',icon:'🦈',type:'flex'}
+];
+var prices={},sparks={},demoMode=false,homeFilter='trending',mktFilter='all',tradeMode='spot',orderType='market',curCoin='bitcoin',curTF='4h',eyeHidden=false,marginMode='cross',modalKind='deposit',candles=[];
+function $(id){return document.getElementById(id)}
+function loadState(){try{var s=JSON.parse(localStorage.getItem('cryptoDemo'));if(s&&typeof s.balance==='number')return Object.assign({balance:10000,holdings:{},history:[],tx:[],favs:['bitcoin','ethereum','solana'],futures:[],copies:[],bots:[],earn:[]},s)}catch(e){}return{balance:10000,holdings:{},history:[],tx:[],favs:['bitcoin','ethereum','solana'],futures:[],copies:[],bots:[],earn:[]}}
+function saveState(){try{localStorage.setItem('cryptoDemo',JSON.stringify(state))}catch(e){}}
+var state=loadState(); saveState();
+function fmt(n,d){n=Number(n)||0;return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)})}
+function fmtP(n){n=Number(n)||0;if(n>=1000)return fmt(n,2);if(n>=1)return fmt(n,2);if(n>=0.01)return fmt(n,4);return n.toFixed(8).replace(/0+$/,'').replace(/\.$/,'')||'0'}
+function priceOf(id){return prices[id]?prices[id].usd:(FALLBACK[id]?FALLBACK[id][0]:0)}
+function changeOf(id){return prices[id]?prices[id].usd_24h_change:(FALLBACK[id]?FALLBACK[id][1]:0)}
+function volOf(id){return prices[id]&&prices[id].usd_24h_vol?prices[id].usd_24h_vol:(FALLBACK[id]?FALLBACK[id][2]:0)}
+function coinById(id){for(var i=0;i<COINS.length;i++)if(COINS[i].id===id)return COINS[i];return COINS[0]}
+function totalValue(){var t=state.balance;for(var k in state.holdings)t+=state.holdings[k]*priceOf(k);return t}
+function sparkSVG(id){var s=sparks[id];if(!s||s.length<2){var ch=changeOf(id),pts=[];for(var i=0;i<12;i++)pts.push(50+(Math.sin(i/2)*8)+(ch>0?i*1.2:-i*1.2));s=pts}
+  var min=Math.min.apply(null,s),max=Math.max.apply(null,s),rg=(max-min)||1;
+  var p=s.map(function(v,i){return (i/(s.length-1)*64).toFixed(1)+','+(26-((v-min)/rg)*22).toFixed(1)}).join(' ');
+  var col=changeOf(id)>=0?'#0ecb81':'#f6465d';
+  return '<svg class="spark" viewBox="0 0 64 28"><polyline points="'+p+'" fill="none" stroke="'+col+'" stroke-width="2"/></svg>'}
+function toast(msg){var t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._tm);t._tm=setTimeout(function(){t.style.display='none'},2800)}
+function hideSplash(){var s=$('splash');if(s)s.classList.add('hide')}
+setTimeout(hideSplash,5000);
+/* ===== Prices ===== */
 async function loadPrices(){
  try{
-  const ids=COINS.map(c=>c.id).join(',');
-  const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=usd&include_24hr_change=true');
-  if(!r.ok) throw new Error('http '+r.status);
-  prices=await r.json(); demoMode=false;
-  document.getElementById('priceSrc').textContent='الأسعار لحظية من CoinGecko • آخر تحديث: '+new Date().toLocaleTimeString('ar-EG');
- }catch(e){ prices={}; demoMode=true;
-  document.getElementById('priceSrc').textContent='⚠️ مفيش إنترنت / API مش متاح — أسعار تجريبية للعرض بس.'; }
- renderCoins(); renderTrade(); renderAssets();
+  var ids=COINS.map(function(c){return c.id}).join(',');
+  var r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids+'&price_change_percentage=24h&sparkline=true');
+  if(!r.ok)throw new Error('http '+r.status);
+  var data=await r.json(); prices={}; sparks={};
+  data.forEach(function(d){prices[d.id]={usd:d.current_price,usd_24h_change:d.price_change_percentage_24h||0,usd_24h_vol:d.total_volume||0};if(d.sparkline_in_7d&&d.sparkline_in_7d.price)sparks[d.id]=d.sparkline_in_7d.price.filter(function(_,i){return i%6===0})});
+  demoMode=false;
+  $('priceSrc').textContent='✅ الأسعار لحظية من CoinGecko • آخر تحديث: '+new Date().toLocaleTimeString('ar-EG')+' • '+COINS.length+' عملة';
+ }catch(e){prices={};sparks={};demoMode=true;
+  $('priceSrc').textContent='⚠️ مفيش إنترنت / API مش متاح — أسعار تجريبية للعرض بس.'}
+ renderAll();
+}
+function filteredCoins(filter,q){
+ var list=COINS.slice();
+ if(q)list=list.filter(function(c){return c.sym.toLowerCase().indexOf(q)>=0||c.name.toLowerCase().indexOf(q)>=0});
+ if(filter==='gainers')list=list.filter(function(c){return changeOf(c.id)>0}).sort(function(a,b){return changeOf(b.id)-changeOf(a.id)});
+ else if(filter==='losers')list=list.filter(function(c){return changeOf(c.id)<0}).sort(function(a,b){return changeOf(a.id)-changeOf(b.id)});
+ else if(filter==='trending')list=list.sort(function(a,b){return volOf(b.id)-volOf(a.id)}).slice(0,8);
+ else if(filter==='new')list=list.filter(function(c){return c.isNew});
+ else if(filter==='fav')list=list.filter(function(c){return state.favs.indexOf(c.id)>=0});
+ return list;
+}
+function coinRow(c,showSpark){
+ var p=priceOf(c.id),ch=changeOf(c.id),fav=state.favs.indexOf(c.id)>=0;
+ return '<div class="coin" onclick="openTrade(\''+c.id+'\')"><div class="ic">'+c.icon+'</div><div class="nm"><b>'+c.sym+'/USDT</b><small>'+c.name+' • حجم 24س: $'+(volOf(c.id)>=1e9?fmt(volOf(c.id)/1e9,1)+'B':fmt(volOf(c.id)/1e6,0)+'M')+'</small></div>'+(showSpark?sparkSVG(c.id):'')+'<div class="pr"><b>$'+fmtP(p)+'</b><span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></div><button class="star" onclick="event.stopPropagation();toggleFavId(\''+c.id+'\')">'+(fav?'★':'☆')+'</button></div>';
 }
 function renderCoins(){
- const q=(document.getElementById('q').value||'').toLowerCase();
- const list=COINS.filter(c=>!q||c.sym.toLowerCase().includes(q)||c.name.toLowerCase().includes(q));
- const html=list.map(c=>{const p=priceOf(c.id),ch=changeOf(c.id);
-  return '<div class="coin" onclick="openTrade(\''+c.id+'\')"><div class="ic">'+c.icon+'</div><div class="nm"><b>'+c.sym+'/USDT</b><small>'+c.name+'</small></div><div class="pr"><b>$'+fmt(p)+'</b><span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></div></div>'}).join('');
- document.getElementById('coinList').innerHTML=html||'<p class="muted">مفيش نتيجة.</p>';
- document.getElementById('topCoins').innerHTML=COINS.slice(0,4).map(c=>{const p=priceOf(c.id),ch=changeOf(c.id);
-  return '<div class="coin" onclick="openTrade(\''+c.id+'\')"><div class="ic">'+c.icon+'</div><div class="nm"><b>'+c.sym+'/USDT</b><small>'+c.name+'</small></div><div class="pr"><b>$'+fmt(p)+'</b><span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span></div></div>'}).join('');
+ var q=($('q').value||'').toLowerCase();
+ var list=filteredCoins(mktFilter,q);
+ if($('sortSel')){
+  var s=$('sortSel').value;
+  if(s==='chgDesc')list.sort(function(a,b){return changeOf(b.id)-changeOf(a.id)});
+  else if(s==='chgAsc')list.sort(function(a,b){return changeOf(a.id)-changeOf(b.id)});
+  else if(s==='priceDesc')list.sort(function(a,b){return priceOf(b.id)-priceOf(a.id)});
+  else if(s==='name')list.sort(function(a,b){return a.sym.localeCompare(b.sym)});
+  else if(!q&&mktFilter==='all')list.sort(function(a,b){return volOf(b.id)-volOf(a.id)});
+ }
+ $('coinList').innerHTML=list.length?list.map(function(c){return coinRow(c,true)}).join(''):'<p class="muted">مفيش نتيجة — جرّب كلمة تانية.</p>';
+ $('mktCount').textContent=list.length+' عملة';
+ var mc=0,mv=0;COINS.forEach(function(c){mc+=priceOf(c.id)*1000000;mv+=volOf(c.id)});
+ $('mktCap').textContent='$'+fmt(mc/1e12,2)+' تريليون (تقديري)';
+ $('mktVol').textContent='$'+fmt(mv/1e9,1)+' مليار';
+ $('mktDom').textContent='~58%';
+ var top=filteredCoins(homeFilter,'');
+ $('topCoins').innerHTML=top.length?top.map(function(c){return coinRow(c,true)}).join(''):'<p class="muted">مفيش عملات في القسم ده.</p>';
+ var btc=priceOf('bitcoin'),bch=changeOf('bitcoin');
+ $('tileBtc').innerHTML='BTC $'+fmt(btc)+' <span class="'+(bch>=0?'up':'down')+'">'+(bch>=0?'+':'')+bch.toFixed(2)+'%</span>';
 }
-function renderTrade(){
- const sel=document.getElementById('tradeCoin');
- if(!sel.options.length){sel.innerHTML=COINS.map(c=>'<option value="'+c.id+'">'+c.sym+' / USDT — '+c.name+'</option>').join('');sel.onchange=renderTrade;}
- const id=sel.value, p=priceOf(id), qty=parseFloat(document.getElementById('tradeQty').value)||0;
- document.getElementById('tradePrice').textContent='$'+fmt(p);
- document.getElementById('tradeCost').textContent=fmt(p*qty)+' USDT';
-}
-function openTrade(id){document.getElementById('tradeCoin').value=id;showTab('trade',document.querySelectorAll('nav button')[2]);renderTrade();}
+function setHomeFilter(f,btn){homeFilter=f;document.querySelectorAll('#homeFilter .chip').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');renderCoins()}
+function setMktFilter(f,btn){mktFilter=f;document.querySelectorAll('#mktFilter .chip').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');renderCoins()}
+function toggleFavId(id){var i=state.favs.indexOf(id);if(i>=0)state.favs.splice(i,1);else state.favs.push(id);saveState();renderCoins();renderTrade()}
+function toggleFav(){toggleFavId(curCoin)}
+/* ===== Tabs / nav ===== */
+var NAVMAP={home:0,markets:1,trade:2,copy:3,assets:4};
 function showTab(name,btn){
- document.querySelectorAll('.tabs').forEach(t=>t.classList.remove('active'));
- document.getElementById('tab-'+name).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
- if(btn) btn.classList.add('on');
- if(name==='assets') renderAssets(); if(name==='trade') renderTrade();
+ document.querySelectorAll('.tabs').forEach(function(t){t.classList.remove('active')});
+ var el=$('tab-'+name);if(el)el.classList.add('active');
+ document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('on')});
+ var idx=NAVMAP[name];
+ if(btn)btn.classList.add('on');
+ else if(idx!==undefined){var nb=document.querySelectorAll('nav button')[idx];if(nb)nb.classList.add('on')}
+ if(name==='assets')renderAssets();
+ if(name==='trade'){renderTrade();drawCandles();renderOrderBook()}
+ if(name==='futures')renderFutures();
+ if(name==='copy')renderCopy();
+ if(name==='bots')renderBots();
+ if(name==='earn')renderEarn();
+ if(name==='markets'||name==='home')renderCoins();
  window.scrollTo(0,0);
 }
+function toggleEye(){eyeHidden=!eyeHidden;renderAssets()}
+function money(v){return eyeHidden?'•••••• USDT':fmt(v)+' USDT'}
+/* ===== Trade ===== */
+function openTrade(id){curCoin=id;showTab('trade');renderTrade();drawCandles();renderOrderBook()}
+function setTradeMode(m){tradeMode=m;renderTrade()}
+function setOrderType(t){orderType=t;$('ordMarket').classList.toggle('on',t==='market');$('ordLimit').classList.toggle('on',t==='limit');$('limitRow').style.display=t==='limit'?'block':'none';if(t==='limit'&&!$('limitPrice').value)$('limitPrice').value=fmtP(priceOf(curCoin))}
+function setTF(tf,btn){curTF=tf;document.querySelectorAll('#tfRow button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');drawCandles()}
+function setPct(pct,btn){
+ document.querySelectorAll('.pct button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');
+ var c=coinById(curCoin),p=priceOf(curCoin),q=$('tradeQty');
+ if(p>0){var qty=(state.balance*pct/100)/p;q.value=qty>=1?qty.toFixed(4):qty.toFixed(6)}
+ renderTrade();
+}
+function renderTrade(){
+ var sel=$('tradeCoin');
+ if(!sel.options.length){sel.innerHTML=COINS.map(function(c){return '<option value="'+c.id+'">'+c.sym+' / USDT — '+c.name+'</option>'}).join('');sel.onchange=function(){curCoin=sel.value;renderTrade();drawCandles();renderOrderBook()}}
+ sel.value=curCoin;
+ var fsel=$('futCoin');if(fsel&&!fsel.options.length){fsel.innerHTML=COINS.filter(function(c){return c.sym!=='USDT'}).map(function(c){return '<option value="'+c.id+'">'+c.sym+'/USDT دائم</option>'}).join('');fsel.onchange=function(){curCoin=fsel.value;renderFutures()}}
+ var c=coinById(curCoin),p=priceOf(curCoin),ch=changeOf(c.id),qty=parseFloat($('tradeQty').value)||0;
+ $('pairName').textContent=c.sym+'/USDT';$('tradePairLbl').textContent=c.sym+'/USDT';$('pairSub').textContent=c.name+' • سبوت • '+c.sym+'/USDT';
+ $('tradePriceBig').textContent='$'+fmtP(p);
+ $('tradeChgBig').textContent=(ch>=0?'+':'')+ch.toFixed(2)+'% (24س)';$('tradeChgBig').className=ch>=0?'up':'down';$('tradeChgBig').style.fontWeight='800';
+ $('h24').textContent='$'+fmtP(p*(1+Math.abs(ch)/100+0.01));$('l24').textContent='$'+fmtP(p*(1-Math.abs(ch)/100-0.005));$('v24').textContent='$'+fmt(volOf(c.id)/1e6,0)+'M';
+ $('tradePrice').textContent='$'+fmtP(p);$('tradeCost').textContent=fmt(p*qty)+' USDT';$('tradeFee').textContent=fmt(p*qty*0.001)+' USDT';
+ $('tradeBal').textContent=fmt(state.balance)+' USDT';$('qtySym').textContent=c.sym;$('buySym').textContent=c.sym;$('sellSym').textContent=c.sym;
+ $('favStar').textContent=state.favs.indexOf(curCoin)>=0?'★':'☆';
+ $('lastPx').textContent='$'+fmtP(p);
+ var rsi=50+ch*4;if(rsi>100)rsi=98;if(rsi<2)rsi=4;$('rsiVal').textContent=rsi.toFixed(0)+' ('+(rsi>70?'تشبع شرائي':rsi<30?'تشبع بيعي':'محايد')+')';
+ renderHistory();renderAssets();
+}
+function renderHistory(){$('history').innerHTML=state.history.length?state.history.slice(0,20).join('<br>'):'لسه مفيش صفقات.'}
 function doTrade(side){
- const id=document.getElementById('tradeCoin').value, qty=parseFloat(document.getElementById('tradeQty').value);
- const msg=document.getElementById('tradeMsg');
- if(!qty||qty<=0){msg.textContent='اكتب كمية صحيحة.';return;}
- const p=priceOf(id), cost=p*qty, sym=COINS.find(c=>c.id===id).sym;
+ var id=curCoin,qty=parseFloat($('tradeQty').value),msg=$('tradeMsg');
+ if(!qty||qty<=0){msg.textContent='اكتب كمية صحيحة.';return}
+ var p=orderType==='limit'?(parseFloat($('limitPrice').value)||priceOf(id)):priceOf(id);
+ var cost=p*qty,fee=cost*0.001,sym=coinById(id).sym,now=new Date().toLocaleTimeString('ar-EG');
  if(side==='buy'){
-  if(cost>state.balance){msg.textContent='❌ الرصيد الافتراضي مش كافي. رصيدك: '+fmt(state.balance)+' USDT';return;}
-  state.balance-=cost; state.holdings[id]=(state.holdings[id]||0)+qty;
-  state.history.unshift('🟢 شراء '+qty+' '+sym+' بسعر $'+fmt(p)+' — '+fmt(cost)+' USDT');
-  msg.textContent='✅ تم الشراء التجريبي: '+qty+' '+sym;
+  if(cost+fee>state.balance){msg.textContent='❌ الرصيد الافتراضي مش كافي. رصيدك: '+fmt(state.balance)+' USDT';return}
+  state.balance-=cost+fee;state.holdings[id]=(state.holdings[id]||0)+qty;
+  var h='🟢 شراء '+qty+' '+sym+' بسعر $'+fmtP(p)+' — '+fmt(cost)+' USDT ('+(orderType==='limit'?'Limit':'Market')+') • '+now;
+  state.history.unshift(h);state.tx.unshift('🟢 شراء '+qty+' '+sym+' — '+fmt(cost)+' USDT • '+now);
+  msg.textContent='✅ تم الشراء التجريبي: '+qty+' '+sym+' (رسوم '+fmt(fee)+' USDT)';
  }else{
-  const have=state.holdings[id]||0;
-  if(qty>have){msg.textContent='❌ معندكش الكمية دي. معاك: '+have+' '+sym;return;}
-  state.balance+=cost; state.holdings[id]=have-qty;
-  state.history.unshift('🔴 بيع '+qty+' '+sym+' بسعر $'+fmt(p)+' — '+fmt(cost)+' USDT');
+  var have=state.holdings[id]||0;
+  if(qty>have){msg.textContent='❌ معندكش الكمية دي. معاك: '+have+' '+sym;return}
+  state.balance+=cost-fee;state.holdings[id]=have-qty;
+  var h2='🔴 بيع '+qty+' '+sym+' بسعر $'+fmtP(p)+' — '+fmt(cost)+' USDT ('+(orderType==='limit'?'Limit':'Market')+') • '+now;
+  state.history.unshift(h2);state.tx.unshift('🔴 بيع '+qty+' '+sym+' — '+fmt(cost)+' USDT • '+now);
   msg.textContent='✅ تم البيع التجريبي: '+qty+' '+sym;
  }
- saveState(state); renderAssets(); renderHistory();
+ saveState();renderTrade();renderAssets();
 }
-function renderHistory(){document.getElementById('history').innerHTML=state.history.length?state.history.slice(0,20).join('<br>'):'لسه مفيش صفقات.';}
+/* Candles */
+function simCandles(){var p=priceOf(curCoin),out=[],v=p*(1-0.02);for(var i=0;i<40;i++){var o=v;var drift=(Math.random()-0.48)*p*0.008;var c=o+drift;var h=Math.max(o,c)+Math.random()*p*0.003;var l=Math.min(o,c)-Math.random()*p*0.003;out.push({o:o,h:h,l:l,c:c});v=c}return out}
+async function drawCandles(){
+ var cv=$('candleChart');if(!cv)return;var ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;
+ var days=curTF==='1w'?7:curTF==='1d'?1:1;
+ try{
+  var r=await fetch('https://api.coingecko.com/api/v3/coins/'+curCoin+'/market_chart?vs_currency=usd&days='+days);
+  if(!r.ok)throw 0;var d=await r.json();var pr=d.prices||[];
+  candles=[];var bucket=Math.max(1,Math.floor(pr.length/40));
+  for(var i=0;i<pr.length;i+=bucket){var g=pr.slice(i,i+bucket);if(!g.length)continue;candles.push({o:g[0][1],h:Math.max.apply(null,g.map(function(x){return x[1]})),l:Math.min.apply(null,g.map(function(x){return x[1]})),c:g[g.length-1][1]})}
+  if(candles.length<5)throw 0;$('chartSrc').textContent='شموع حقيقية من CoinGecko ('+curTF+')';
+ }catch(e){candles=simCandles();$('chartSrc').textContent='شموع تجريبية من السعر الحالي ('+curTF+')'}
+ var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ var all=[];candles.forEach(function(k){all.push(k.h,k.l)});var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),rg=(mx-mn)||1;
+ var bw=W/candles.length;
+ candles.forEach(function(k,i){var x=i*bw+bw/2;var y=function(v){return 10+(1-(v-mn)/rg)*(H-30)};var up=k.c>=k.o;ctx.strokeStyle=up?'#0ecb81':'#f6465d';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x,y(k.h));ctx.lineTo(x,y(k.l));ctx.stroke();var top=y(Math.max(k.o,k.c)),bot=y(Math.min(k.o,k.c));ctx.fillRect(x-3,top,6,Math.max(2,bot-top))});
+ ctx.fillStyle='#8a94a6';ctx.font='11px sans-serif';ctx.fillText('أعلى $'+fmtP(mx),6,12);ctx.fillText('أدنى $'+fmtP(mn),6,H-6);
+}
+function renderOrderBook(){
+ var p=priceOf(curCoin),asks='',bids='';
+ for(var i=5;i>=1;i--){var ap=p*(1+i*0.0004),aq=(Math.random()*2+0.2).toFixed(3);asks+='<div><span class="ask">$'+fmtP(ap)+'</span><span>'+aq+' '+coinById(curCoin).sym+'</span></div>'}
+ for(var j=1;j<=5;j++){var bp=p*(1-j*0.0004),bq=(Math.random()*2+0.2).toFixed(3);bids+='<div><span class="bid">$'+fmtP(bp)+'</span><span>'+bq+' '+coinById(curCoin).sym+'</span></div>'}
+ $('asks').innerHTML=asks;$('bids').innerHTML=bids;$('spreadV').textContent='$'+fmtP(p*0.0008);
+ var rt='';for(var k=0;k<5;k++){var up=Math.random()>0.45;rt+='<div class="row"><span class="'+(up?'up':'down')+'">$'+fmtP(p*(1+(Math.random()-0.5)*0.002))+'</span><span>'+(Math.random()*0.5).toFixed(3)+'</span><span class="muted">'+new Date(Date.now()-k*40000).toLocaleTimeString('ar-EG')+'</span></div>'}
+ $('recentTrades').innerHTML=rt;
+}
+/* ===== Futures ===== */
+function updLev(){$('levVal').textContent=$('levSlider').value+'x';renderFutures()}
+function setMargin(m,btn){marginMode=m;document.querySelectorAll('#tab-futures .seg button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');renderFutures()}
+function renderFutures(){
+ var id=$('futCoin')?$('futCoin').value||curCoin:curCoin;var c=coinById(id),p=priceOf(id),ch=changeOf(id),lev=parseInt($('levSlider').value)||10,mg=parseFloat($('futMargin').value)||0;
+ $('futPair').textContent=c.sym+'/USDT دائم • '+marginMode; $('futPrice').textContent='$'+fmtP(p);
+ $('futChg').textContent=(ch>=0?'+':'')+ch.toFixed(2)+'%';$('futChg').className=ch>=0?'up':'down';
+ $('futSize').textContent=fmt(mg*lev)+' USDT ('+lev+'x)';
+ $('liqLong').textContent='$'+fmtP(p*(1-0.9/lev));$('liqShort').textContent='$'+fmtP(p*(1+0.9/lev));
+ $('futPositions').innerHTML=state.futures.length?state.futures.map(function(f,i){
+   var cp=priceOf(f.coin),pnl=(f.dir==='long'?(cp-f.entry)/f.entry:(f.entry-cp)/f.entry)*f.margin*f.lev;
+   return '<div class="kv"><span><b>'+coinById(f.coin).sym+'/USDT</b> '+(f.dir==='long'?'🟢 لونج':'🔴 شورت')+' '+f.lev+'x • هامش '+fmt(f.margin)+' USDT</span><span class="'+(pnl>=0?'up':'down')+'">'+(pnl>=0?'+':'')+fmt(pnl)+' USDT</span></div><div class="row" style="padding:4px 0 10px"><span class="small">دخول $'+fmtP(f.entry)+' • حالي $'+fmtP(cp)+'</span><button class="btn btn-ghost btn-sm" style="flex:0 0 auto" onclick="closeFut('+i+')">إغلاق المركز</button></div>'}).join(''):'<p class="muted">مفيش مراكز مفتوحة — افتح أول مركز تجريبي فوق.</p>';
+}
+function openFut(dir){
+ var id=$('futCoin').value,mg=parseFloat($('futMargin').value),lev=parseInt($('levSlider').value),msg=$('futMsg');
+ if(!mg||mg<=0){msg.textContent='اكتب هامش صحيح.';return}
+ if(mg>state.balance){msg.textContent='❌ الهامش أكبر من رصيدك التجريبي ('+fmt(state.balance)+' USDT)';return}
+ state.balance-=mg;state.futures.push({coin:id,dir:dir,lev:lev,margin:mg,entry:priceOf(id),time:Date.now()});
+ state.tx.unshift((dir==='long'?'🟢 لونج':'🔴 شورت')+' '+coinById(id).sym+' '+lev+'x — هامش '+fmt(mg)+' USDT (تجريبي)');
+ saveState();msg.textContent='✅ تم فتح مركز '+(dir==='long'?'لونج':'شورت')+' تجريبي '+lev+'x بهامش '+fmt(mg)+' USDT';renderFutures();renderAssets();
+}
+function closeFut(i){var f=state.futures[i];if(!f)return;var cp=priceOf(f.coin),pnl=(f.dir==='long'?(cp-f.entry)/f.entry:(f.entry-cp)/f.entry)*f.margin*f.lev;state.balance+=f.margin+pnl;state.futures.splice(i,1);state.tx.unshift('🔒 إغلاق مركز '+coinById(f.coin).sym+' — PnL '+(pnl>=0?'+':'')+fmt(pnl)+' USDT (تجريبي)');saveState();renderFutures();renderAssets();toast('تم إغلاق المركز — PnL: '+(pnl>=0?'+':'')+fmt(pnl)+' USDT')}
+/* ===== Copy ===== */
+function renderCopy(){
+ $('traders').innerHTML=TRADERS.map(function(t,i){
+  var copied=state.copies.some(function(x){return x.name===t.name});
+  return '<div class="trader"><div class="avatar" style="background:#1b2b33">'+t.avatar+'</div><div style="flex:1"><b>'+t.name+'</b><span class="tag">'+t.tag+'</span><div class="small" style="margin-top:4px">عائد 90 يوم: <b class="up">+'+t.roi+'%</b> • فوز '+t.win+'% • '+t.followers.toLocaleString()+' ناسخ • أقصى تراجع '+t.draw+'%</div></div><button class="btn '+(copied?'btn-ghost':'btn-accent')+' btn-sm" style="flex:0 0 auto" onclick="copyTrader('+i+')">'+(copied?'✓ بتنسخه':'نسخ')+'</button></div>'}).join('');
+ $('myCopies').innerHTML=state.copies.length?state.copies.map(function(c,i){return '<div class="kv"><span><b>'+c.name+'</b> • مبلغ النسخ '+fmt(c.amount)+' USDT (وهمي)</span><button class="btn btn-ghost btn-sm" onclick="stopCopy('+i+')">إيقاف</button></div>'}).join(''):'<p class="muted">لسه مش بتنسخ حد — اضغط "نسخ" عند أي متداول.</p>';
+}
+function copyTrader(i){var t=TRADERS[i];if(state.copies.some(function(x){return x.name===t.name})){toast('بتنسخ '+t.name+' أصلًا');return}if(state.balance<100){toast('❌ رصيدك التجريبي أقل من 100 USDT');return}state.balance-=100;state.copies.push({name:t.name,amount:100});state.tx.unshift('👥 نسخ '+t.name+' — 100 USDT (تجريبي)');saveState();renderCopy();renderAssets();toast('✅ بقيت بتنسخ '+t.name+' بـ 100 USDT وهمية')}
+function stopCopy(i){var c=state.copies[i];state.balance+=c.amount;state.copies.splice(i,1);saveState();renderCopy();renderAssets();toast('تم إيقاف نسخ '+c.name+' ورجع '+fmt(c.amount)+' USDT')}
+/* ===== Bots ===== */
+function renderBots(){
+ $('myBots').innerHTML=state.bots.length?state.bots.map(function(b,i){return '<div class="kv"><span><b>'+b.name+'</b> • '+b.coin+' • رأس مال '+fmt(b.capital)+' USDT (وهمي) • <span class="up">+'+b.pnl+'% تقديري</span></span><button class="btn btn-ghost btn-sm" onclick="stopBot('+i+')">إيقاف</button></div>'}).join(''):'<p class="muted">مفيش بوتات شغالة — شغّل أول بوت من فوق.</p>';
+}
+function startBot(name,coin){if(state.balance<50){toast('❌ رصيدك التجريبي أقل من 50 USDT');return}state.balance-=50;state.bots.push({name:name,coin:coin,capital:50,pnl:(Math.random()*6+1).toFixed(1)});state.tx.unshift('🤖 تشغيل '+name+' ('+coin+') — 50 USDT (تجريبي)');saveState();renderBots();renderAssets();toast('✅ البوت اشتغل تجريبي: '+name)}
+function stopBot(i){var b=state.bots[i];state.balance+=b.capital;state.bots.splice(i,1);saveState();renderBots();renderAssets();toast('تم إيقاف '+b.name)}
+/* ===== Earn ===== */
+function renderEarn(){
+ $('earnGrid').innerHTML=EARN.map(function(e,i){return '<div class="mini"><span style="font-size:26px">'+e.icon+'</span><b>'+e.name+'</b><div class="apy">'+e.apy+' APY</div><p>'+e.desc+'</p><button class="btn btn-accent btn-sm" style="margin-top:10px" onclick="subscribeEarn('+i+')">اشترك تجريبي (100 USDT)</button></div>'}).join('');
+ $('myEarn').innerHTML=state.earn.length?state.earn.map(function(e,i){return '<div class="kv"><span><b>'+e.name+'</b> • '+fmt(e.amount)+' USDT • عائد '+e.apy+' سنوي (تقديري)</span><button class="btn btn-ghost btn-sm" onclick="unsubEarn('+i+')">سحب</button></div>'}).join(''):'<p class="muted">لسه مشتركتش في حاجة — اختار منتج من فوق.</p>';
+}
+function subscribeEarn(i){var e=EARN[i];if(state.balance<100){toast('❌ رصيدك التجريبي أقل من 100 USDT');return}state.balance-=100;state.earn.push({name:e.name,amount:100,apy:e.apy});state.tx.unshift('💰 اشتراك Earn: '+e.name+' — 100 USDT (تجريبي)');saveState();renderEarn();renderAssets();toast('✅ اشتركت تجريبي في '+e.name)}
+function unsubEarn(i){var e=state.earn[i];state.balance+=e.amount;state.earn.splice(i,1);saveState();renderEarn();renderAssets();toast('تم سحب '+fmt(e.amount)+' USDT من '+e.name)}
+/* ===== Assets ===== */
 function renderAssets(){
- document.getElementById('bal').textContent=fmt(state.balance)+' USDT';
- document.getElementById('homeBalance').textContent=fmt(state.balance)+' USDT';
- const rows=Object.keys(state.holdings).filter(k=>state.holdings[k]>0);
- document.getElementById('portfolio').innerHTML=rows.length?rows.map(id=>{const c=COINS.find(x=>x.id===id);const v=state.holdings[id]*priceOf(id);
-  return '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><b>'+c.sym+'</b> <span class="muted">'+state.holdings[id]+'</span></span><b>$'+fmt(v)+'</b></div>'}).join(''):'<p class="muted">لسه مفيش عملات — جرّب تشتري من Trade.</p>';
- renderHistory();
+ $('bal').textContent=money(totalValue());
+ var invested=totalValue()-state.balance;
+ $('balBreak').textContent='متاح: '+fmt(state.balance)+' USDT • مستثمر: '+fmt(invested)+' USDT';
+ $('homeBalance').textContent=money(totalValue());
+ $('homePnlV').textContent='+'+fmt(totalValue()-10000)+' USDT';$('homePnlV').className=totalValue()>=10000?'up':'down';
+ $('homeEgp').textContent=fmt(totalValue()*48,0);
+ var rows=Object.keys(state.holdings).filter(function(k){return state.holdings[k]>0});
+ $('portfolio').innerHTML=rows.length?rows.map(function(id){var c=coinById(id),v=state.holdings[id]*priceOf(id);
+  return '<div class="kv"><span><b>'+c.sym+'</b> <span class="muted">'+state.holdings[id]+' • $'+fmtP(priceOf(id))+'</span></span><b>$'+fmt(v)+'</b></div>'}).join('')+'<div class="kv"><span><b>USDT</b> <span class="muted">متاح</span></span><b>$'+fmt(state.balance)+'</b></div>':'<p class="muted">لسه مفيش عملات — جرّب تشتري من Trade.</p><div class="kv"><span><b>USDT</b></span><b>$'+fmt(state.balance)+'</b></div>';
+ $('txHistory').innerHTML=state.tx.length?state.tx.slice(0,20).join('<br>'):'لسه مفيش معاملات — كل عملياتك هتظهر هنا.';
+ drawPie(rows);
 }
-function resetDemo(){state={balance:10000,holdings:{},history:[]};saveState(state);renderAssets();document.getElementById('tradeMsg').textContent='تمت إعادة التعيين: 10,000 USDT';}
-document.getElementById('tradeQty').addEventListener('input',renderTrade);
-setTimeout(()=>document.getElementById('splash').classList.add('hide'),6000);
-loadPrices(); renderAssets(); setInterval(loadPrices,60000);
+function drawPie(rows){
+ var cv=$('pieChart');if(!cv)return;var ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;
+ var parts=[{label:'USDT (متاح)',val:state.balance,color:'#00c8ce'}];
+ var cols=['#f0b90b','#627eea','#9945ff','#f6465d','#0ecb81','#ff7a45','#a06bff'];
+ rows.forEach(function(id,i){parts.push({label:coinById(id).sym,val:state.holdings[id]*priceOf(id),color:cols[i%cols.length]})});
+ var tot=parts.reduce(function(a,p){return a+p.val},0)||1;
+ ctx.clearRect(0,0,130,130);var start=-Math.PI/2;
+ parts.forEach(function(p){var ang=p.val/tot*Math.PI*2;ctx.beginPath();ctx.moveTo(65,65);ctx.arc(65,65,60,start,start+ang);ctx.closePath();ctx.fillStyle=p.color;ctx.fill();start+=ang});
+ ctx.beginPath();ctx.arc(65,65,32,0,Math.PI*2);ctx.fillStyle='#141a20';ctx.fill();
+ $('pieLegend').innerHTML=parts.map(function(p){return '<div><span class="dot" style="background:'+p.color+'"></span>'+p.label+' — '+((p.val/tot*100).toFixed(1))+'%</div>'}).join('');
+}
+/* ===== Modal / reset ===== */
+function openModal(kind){modalKind=kind;var t=$('modalTitle'),x=$('modalText');
+ if(kind==='deposit'){t.textContent='⬇️ إيداع تجريبي';x.textContent='هيتضاف لرصيدك الوهمي فورًا — مفيش فلوس حقيقية.'}
+ if(kind==='withdraw'){t.textContent='⬆️ سحب تجريبي';x.textContent='هيتخصم من رصيدك الوهمي — محاكاة بس.'}
+ if(kind==='transfer'){t.textContent='🔄 تحويل داخلي تجريبي';x.textContent='تحويل وهمي بين حساباتك التجريبية (سبوت ⇄ فيوتشرز).'}
+ $('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+function confirmModal(){
+ var amt=parseFloat($('modalAmt').value)||0;if(amt<=0){toast('اكتب مبلغ صحيح');return}
+ if(modalKind==='deposit'){state.balance+=amt;state.tx.unshift('⬇️ إيداع تجريبي +'+fmt(amt)+' USDT')}
+ else if(modalKind==='withdraw'){if(amt>state.balance){toast('❌ المبلغ أكبر من رصيدك');return}state.balance-=amt;state.tx.unshift('⬆️ سحب تجريبي -'+fmt(amt)+' USDT')}
+ else{state.tx.unshift('🔄 تحويل داخلي تجريبي '+fmt(amt)+' USDT')}
+ saveState();closeModal();renderAssets();renderTrade();toast('✅ تمت العملية التجريبية: '+fmt(amt)+' USDT');
+}
+function resetDemo(){state={balance:10000,holdings:{},history:[],tx:[],favs:['bitcoin','ethereum','solana'],futures:[],copies:[],bots:[],earn:[]};saveState();renderAll();var m=$('tradeMsg');if(m)m.textContent='تمت إعادة التعيين: 10,000 USDT';toast('🔄 تمت إعادة تعيين المحفظة التجريبية')}
+function renderAll(){renderCoins();renderTrade();renderAssets();renderFutures();renderCopy();renderBots();renderEarn()}
+/* ===== Init ===== */
+var bannerIdx=0;setInterval(function(){var b=$('banners').children;if(!b.length)return;b[bannerIdx].style.display='none';bannerIdx=(bannerIdx+1)%b.length;b[bannerIdx].style.display='block';for(var i=0;i<3;i++){var d=$('dot'+i);if(d)d.classList.toggle('on',i===bannerIdx)}},4000);
+setInterval(function(){if($('tab-trade').classList.contains('active'))renderOrderBook()},4000);
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='tradeQty')renderTrade()});
+loadPrices();renderAll();setInterval(loadPrices,60000);
 </script>
 </body>
 </html>
